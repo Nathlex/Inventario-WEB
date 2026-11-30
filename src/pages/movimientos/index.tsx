@@ -851,6 +851,7 @@ export default function Movimientos() {
                                 className="h-7 w-7"
                                 title="Ver historial"
                                 onClick={() => handleViewHistory(asset.assetID)}
+                                
                               >
                                 <ArrowRightLeft className="h-4 w-4 text-gray-500" />
                               </Button>
