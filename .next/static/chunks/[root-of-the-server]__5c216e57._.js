@@ -483,6 +483,15 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2d$auth
 ;
 ;
 const apiBaseUrl = ("TURBOPACK compile-time value", "http://localhost:3000") || "http://localhost:5000/";
+const loginPath = ("TURBOPACK compile-time value", "/inventarioit-staging") || (("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : "/");
+let isSigningOut = false;
+async function forceSignOut() {
+    if ("object" === "undefined" || isSigningOut) return;
+    isSigningOut = true;
+    await (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2d$auth$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["signOut"])({
+        callbackUrl: loginPath
+    });
+}
 const apiClient = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$client$5d$__$28$ecmascript$29$__["default"].create({
     baseURL: apiBaseUrl,
     headers: {
@@ -492,9 +501,13 @@ const apiClient = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2
 });
 apiClient.interceptors.request.use(async (config)=>{
     try {
-        var _this;
+        var _this, _this1;
         const session = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2d$auth$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["getSession"])();
-        const token = (_this = session === null || session === void 0 ? void 0 : session.user) === null || _this === void 0 ? void 0 : _this.access_token;
+        if (((_this = session) === null || _this === void 0 ? void 0 : _this.error) === "RefreshAccessTokenError") {
+            await forceSignOut();
+            return Promise.reject(new Error("Sesión expirada. Redirigiendo al inicio de sesión..."));
+        }
+        const token = (_this1 = session === null || session === void 0 ? void 0 : session.user) === null || _this1 === void 0 ? void 0 : _this1.access_token;
         if (token) {
             config.headers["Authorization"] = "Bearer ".concat(token);
         }
@@ -503,8 +516,9 @@ apiClient.interceptors.request.use(async (config)=>{
         return config;
     }
 });
-apiClient.interceptors.response.use((response)=>response, (error)=>{
+apiClient.interceptors.response.use((response)=>response, async (error)=>{
     if (error.response && error.response.status === 401) {
+        await forceSignOut();
         return Promise.reject(new Error("Sesión expirada. Vuelve a iniciar sesión."));
     }
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable

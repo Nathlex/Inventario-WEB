@@ -173,20 +173,6 @@ const ASSET_GROUPS = [
     "Componente",
     "Otro"
 ];
-const INITIAL_COL_WIDTHS = {
-    checkbox: 36,
-    actions: 36,
-    name: 180,
-    company: 140,
-    site: 140,
-    department: 160,
-    user: 150,
-    type: 130,
-    brand: 130,
-    model: 140,
-    serial: 150,
-    state: 110
-};
 function Altas() {
     const { loading: permissionsLoading, hasPermission } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$usePermissions$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["usePermissions"])();
     const isConsultor = permissionsLoading || !hasPermission("/movimientos");
@@ -219,35 +205,6 @@ function Altas() {
     const [currentPage, setCurrentPage] = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useState"])(1);
     const [pageSize, setPageSize] = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useState"])(20);
     const [totalAssets, setTotalAssets] = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useState"])(0);
-    // Column resize state
-    const [colWidths, setColWidths] = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useState"])(INITIAL_COL_WIDTHS);
-    const resizingCol = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useRef"])(null);
-    const resizeStartX = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useRef"])(0);
-    const resizeStartW = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useRef"])(0);
-    const onResizeStart = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useCallback"])((col)=>(e)=>{
-            e.preventDefault();
-            resizingCol.current = col;
-            resizeStartX.current = e.clientX;
-            resizeStartW.current = colWidths[col];
-            const onMouseMove = (ev)=>{
-                if (!resizingCol.current) return;
-                const diff = ev.clientX - resizeStartX.current;
-                const newW = Math.min(400, Math.max(50, resizeStartW.current + diff));
-                setColWidths((prev)=>({
-                        ...prev,
-                        [resizingCol.current]: newW
-                    }));
-            };
-            const onMouseUp = ()=>{
-                resizingCol.current = null;
-                document.removeEventListener("mousemove", onMouseMove);
-                document.removeEventListener("mouseup", onMouseUp);
-            };
-            document.addEventListener("mousemove", onMouseMove);
-            document.addEventListener("mouseup", onMouseUp);
-        }, [
-        colWidths
-    ]);
     // Cargar catálogos al montar el componente
     (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useEffect"])(()=>{
         const loadCatalogs = async ()=>{
@@ -852,7 +809,7 @@ function Altas() {
                                 onPinnedChange: setIsSearchPinned
                             }, void 0, false, {
                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                lineNumber: 667,
+                                lineNumber: 620,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -868,7 +825,7 @@ function Altas() {
                                         children: "Nuevo"
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                        lineNumber: 679,
+                                        lineNumber: 632,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenu"], {
@@ -885,18 +842,18 @@ function Altas() {
                                                             className: "h-4 w-4 ml-1"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/altas/index.tsx",
-                                                            lineNumber: 697,
+                                                            lineNumber: 650,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 695,
+                                                    lineNumber: 648,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                                lineNumber: 694,
+                                                lineNumber: 647,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenuContent"], {
@@ -910,14 +867,14 @@ function Altas() {
                                                                 className: "h-4 w-4 mr-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                                                lineNumber: 702,
+                                                                lineNumber: 655,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "Exportar a CSV"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                                        lineNumber: 701,
+                                                        lineNumber: 654,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenuItem"], {
@@ -928,19 +885,19 @@ function Altas() {
                                                                 className: "h-4 w-4 mr-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                                                lineNumber: 706,
+                                                                lineNumber: 659,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "Exportar a Excel"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                                        lineNumber: 705,
+                                                        lineNumber: 658,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenuSeparator"], {}, void 0, false, {
                                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                                        lineNumber: 709,
+                                                        lineNumber: 662,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenuItem"], {
@@ -950,19 +907,19 @@ function Altas() {
                                                                 className: "h-4 w-4 mr-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                                                lineNumber: 711,
+                                                                lineNumber: 664,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "Import from CSV"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                                        lineNumber: 710,
+                                                        lineNumber: 663,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenuSeparator"], {}, void 0, false, {
                                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                                        lineNumber: 714,
+                                                        lineNumber: 667,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenuItem"], {
@@ -972,32 +929,32 @@ function Altas() {
                                                                 className: "h-4 w-4 mr-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                                                lineNumber: 716,
+                                                                lineNumber: 669,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "Refresh"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                                        lineNumber: 715,
+                                                        lineNumber: 668,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                                lineNumber: 700,
+                                                lineNumber: 653,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                        lineNumber: 693,
+                                        lineNumber: 646,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                lineNumber: 678,
+                                lineNumber: 631,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -1019,12 +976,12 @@ function Altas() {
                                                 children: size
                                             }, size, false, {
                                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                                lineNumber: 734,
+                                                lineNumber: 687,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                        lineNumber: 725,
+                                        lineNumber: 678,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -1038,7 +995,7 @@ function Altas() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                        lineNumber: 739,
+                                        lineNumber: 692,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1051,12 +1008,12 @@ function Altas() {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/altas/index.tsx",
-                                            lineNumber: 749,
+                                            lineNumber: 702,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                        lineNumber: 742,
+                                        lineNumber: 695,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1069,24 +1026,24 @@ function Altas() {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/altas/index.tsx",
-                                            lineNumber: 758,
+                                            lineNumber: 711,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                        lineNumber: 751,
+                                        lineNumber: 704,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                lineNumber: 724,
+                                lineNumber: 677,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/pages/altas/index.tsx",
-                        lineNumber: 665,
+                        lineNumber: 618,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -1097,115 +1054,122 @@ function Altas() {
                                 className: "animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"
                             }, void 0, false, {
                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                lineNumber: 767,
+                                lineNumber: 720,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/pages/altas/index.tsx",
-                            lineNumber: 766,
+                            lineNumber: 719,
                             columnNumber: 15
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Table"], {
-                            style: {
-                                tableLayout: "fixed",
-                                width: Object.values(colWidths).reduce((a, b)=>a + b, 0)
-                            },
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("colgroup", {
-                                    children: Object.entries(colWidths).map(([key, w])=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("col", {
-                                            style: {
-                                                width: w
-                                            }
-                                        }, key, false, {
-                                            fileName: "[project]/src/pages/altas/index.tsx",
-                                            lineNumber: 773,
-                                            columnNumber: 21
-                                        }, this))
-                                }, void 0, false, {
-                                    fileName: "[project]/src/pages/altas/index.tsx",
-                                    lineNumber: 771,
-                                    columnNumber: 17
-                                }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHeader"], {
-                                    className: "bg-gray-50 sticky top-0 z-10",
+                                    className: "bg-gray-50 sticky top-0",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableRow"], {
                                         children: [
-                                            {
-                                                key: "checkbox",
-                                                label: ""
-                                            },
-                                            {
-                                                key: "actions",
-                                                label: ""
-                                            },
-                                            {
-                                                key: "name",
-                                                label: "NOMBRE"
-                                            },
-                                            {
-                                                key: "company",
-                                                label: "COMPAÑIA"
-                                            },
-                                            {
-                                                key: "site",
-                                                label: "SITE"
-                                            },
-                                            {
-                                                key: "department",
-                                                label: "DEPARTAMENTO"
-                                            },
-                                            {
-                                                key: "user",
-                                                label: "USUARIO"
-                                            },
-                                            {
-                                                key: "type",
-                                                label: "TIPO"
-                                            },
-                                            {
-                                                key: "brand",
-                                                label: "MARCA"
-                                            },
-                                            {
-                                                key: "model",
-                                                label: "MODELO"
-                                            },
-                                            {
-                                                key: "serial",
-                                                label: "SERIE"
-                                            },
-                                            {
-                                                key: "state",
-                                                label: "ESTADO"
-                                            }
-                                        ].map((col)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
-                                                className: "font-semibold text-gray-700 relative select-none overflow-hidden text-ellipsis whitespace-nowrap",
-                                                style: {
-                                                    width: colWidths[col.key]
-                                                },
-                                                children: [
-                                                    col.label,
-                                                    col.label && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
-                                                        onMouseDown: onResizeStart(col.key),
-                                                        className: "absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize hover:bg-blue-400 active:bg-blue-500"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/pages/altas/index.tsx",
-                                                        lineNumber: 800,
-                                                        columnNumber: 27
-                                                    }, this)
-                                                ]
-                                            }, col.key, true, {
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "w-9"
+                                            }, void 0, false, {
                                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                                lineNumber: 793,
-                                                columnNumber: 23
-                                            }, this))
-                                    }, void 0, false, {
+                                                lineNumber: 726,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "w-10"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 727,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "font-semibold text-gray-700",
+                                                children: "Nombre"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 728,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "font-semibold text-gray-700",
+                                                children: "Compañía"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 731,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "font-semibold text-gray-700",
+                                                children: "Site"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 734,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "font-semibold text-gray-700",
+                                                children: "Departamento"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 737,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "font-semibold text-gray-700",
+                                                children: "Usuario"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 740,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "font-semibold text-gray-700",
+                                                children: "Tipo"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 743,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "font-semibold text-gray-700",
+                                                children: "Marca"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 746,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "font-semibold text-gray-700",
+                                                children: "Modelo"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 749,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "font-semibold text-gray-700",
+                                                children: "Serie"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 752,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                className: "font-semibold text-gray-700",
+                                                children: "Estado"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/pages/altas/index.tsx",
+                                                lineNumber: 755,
+                                                columnNumber: 21
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                        lineNumber: 778,
+                                        lineNumber: 725,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                    lineNumber: 777,
+                                    lineNumber: 724,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -1216,12 +1180,12 @@ function Altas() {
                                             children: "No se encontraron activos"
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/altas/index.tsx",
-                                            lineNumber: 813,
+                                            lineNumber: 764,
                                             columnNumber: 23
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                        lineNumber: 812,
+                                        lineNumber: 763,
                                         columnNumber: 21
                                     }, this) : paginatedAssets.map((asset)=>{
                                         const isBaja = asset.assetStateInfo?.name === "Baja";
@@ -1229,15 +1193,12 @@ function Altas() {
                                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableRow"], {
                                             className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["cn"])("hover:bg-gray-50", selectedAssets.has(asset.assetID) && "bg-blue-50", isBaja && "opacity-60 bg-red-50/50"),
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap"
-                                                }, void 0, false, {
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {}, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 830,
-                                                    columnNumber: 25
+                                                    lineNumber: 781,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
                                                         className: "flex items-center gap-1",
                                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("button", {
@@ -1252,28 +1213,27 @@ function Altas() {
                                                                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["cn"])("h-4 w-4", isEditDisabled ? "text-gray-300" : "text-gray-400 hover:text-amber-600")
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/altas/index.tsx",
-                                                                lineNumber: 853,
-                                                                columnNumber: 31
+                                                                lineNumber: 802,
+                                                                columnNumber: 33
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/altas/index.tsx",
-                                                            lineNumber: 835,
-                                                            columnNumber: 29
+                                                            lineNumber: 784,
+                                                            columnNumber: 31
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                                        lineNumber: 834,
-                                                        columnNumber: 27
+                                                        lineNumber: 783,
+                                                        columnNumber: 29
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 833,
-                                                    columnNumber: 25
+                                                    lineNumber: 782,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("button", {
-                                                        className: "font-medium text-blue-600 hover:underline truncate block text-left max-w-full",
+                                                        className: "font-medium text-blue-600 hover:underline text-left",
                                                         title: asset.name,
                                                         onClick: (e)=>{
                                                             e.stopPropagation();
@@ -1282,122 +1242,114 @@ function Altas() {
                                                         children: asset.name
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                                        lineNumber: 859,
-                                                        columnNumber: 27
+                                                        lineNumber: 808,
+                                                        columnNumber: 29
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 858,
-                                                    columnNumber: 25
+                                                    lineNumber: 807,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
-                                                    title: asset.company?.description || "",
+                                                    className: "text-sm text-gray-700",
                                                     children: asset.company?.description || "-"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 871,
-                                                    columnNumber: 25
+                                                    lineNumber: 819,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
-                                                    title: asset.site?.name || "",
+                                                    className: "text-sm text-gray-700",
                                                     children: asset.site?.name || "-"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 874,
-                                                    columnNumber: 25
+                                                    lineNumber: 822,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
-                                                    title: asset.depart?.Name || "",
+                                                    className: "text-sm text-gray-700",
                                                     children: asset.depart?.Name || "-"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 877,
-                                                    columnNumber: 25
+                                                    lineNumber: 825,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
-                                                    title: asset.user?.name || "",
+                                                    className: "text-sm text-gray-700",
                                                     children: asset.user?.name || "-"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 880,
-                                                    columnNumber: 25
+                                                    lineNumber: 828,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
-                                                    title: asset.productType?.name || "",
+                                                    className: "text-sm text-gray-700",
                                                     children: asset.productType?.name || "-"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 883,
-                                                    columnNumber: 25
+                                                    lineNumber: 831,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
-                                                    title: asset.assetDetail?.productManuf || "",
+                                                    className: "text-sm text-gray-600",
                                                     children: asset.assetDetail?.productManuf || "-"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 886,
-                                                    columnNumber: 25
+                                                    lineNumber: 834,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
-                                                    title: asset.assetDetail?.model || "",
+                                                    className: "text-sm text-gray-600",
                                                     children: asset.assetDetail?.model || "-"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 889,
-                                                    columnNumber: 25
+                                                    lineNumber: 837,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
-                                                    title: asset.assetDetail?.serialNum || "",
+                                                    className: "text-xs font-mono text-gray-600",
                                                     children: asset.assetDetail?.serialNum || "-"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 892,
-                                                    columnNumber: 25
+                                                    lineNumber: 840,
+                                                    columnNumber: 27
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                    className: "overflow-hidden text-ellipsis whitespace-nowrap",
+                                                    className: "text-sm",
                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
                                                         className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["cn"])(isBaja && "text-red-600 font-semibold"),
                                                         children: asset.assetStateInfo?.name || "-"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/altas/index.tsx",
-                                                        lineNumber: 896,
-                                                        columnNumber: 27
+                                                        lineNumber: 844,
+                                                        columnNumber: 29
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                                    lineNumber: 895,
-                                                    columnNumber: 25
+                                                    lineNumber: 843,
+                                                    columnNumber: 27
                                                 }, this)
                                             ]
                                         }, asset.assetID, true, {
                                             fileName: "[project]/src/pages/altas/index.tsx",
-                                            lineNumber: 822,
-                                            columnNumber: 23
+                                            lineNumber: 773,
+                                            columnNumber: 25
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/pages/altas/index.tsx",
-                                    lineNumber: 810,
+                                    lineNumber: 761,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/pages/altas/index.tsx",
-                            lineNumber: 770,
+                            lineNumber: 723,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/pages/altas/index.tsx",
-                        lineNumber: 764,
+                        lineNumber: 717,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$CreateAssetModal$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["CreateAssetModal"], {
@@ -1412,7 +1364,7 @@ function Altas() {
                         onProductTypeCreated: handleProductTypeCreated
                     }, void 0, false, {
                         fileName: "[project]/src/pages/altas/index.tsx",
-                        lineNumber: 910,
+                        lineNumber: 858,
                         columnNumber: 11
                     }, this),
                     editingAsset && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$EditAssetModal$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["EditAssetModal"], {
@@ -1431,7 +1383,7 @@ function Altas() {
                         onOpenAssignment: handleOpenAssignment
                     }, void 0, false, {
                         fileName: "[project]/src/pages/altas/index.tsx",
-                        lineNumber: 924,
+                        lineNumber: 872,
                         columnNumber: 13
                     }, this),
                     detailAssetID && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$AssetDetailModal$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["AssetDetailModal"], {
@@ -1446,7 +1398,7 @@ function Altas() {
                         onOpenDeliveryReport: handleOpenDeliveryReport
                     }, void 0, false, {
                         fileName: "[project]/src/pages/altas/index.tsx",
-                        lineNumber: 943,
+                        lineNumber: 891,
                         columnNumber: 13
                     }, this),
                     assignmentAssetID && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$AssetAssignmentModal$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["AssetAssignmentModal"], {
@@ -1459,7 +1411,7 @@ function Altas() {
                         onSuccess: loadAssets
                     }, void 0, false, {
                         fileName: "[project]/src/pages/altas/index.tsx",
-                        lineNumber: 958,
+                        lineNumber: 906,
                         columnNumber: 13
                     }, this),
                     deliveryAssetID && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$DeliveryReportModal$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DeliveryReportModal"], {
@@ -1471,18 +1423,18 @@ function Altas() {
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/pages/altas/index.tsx",
-                        lineNumber: 971,
+                        lineNumber: 919,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/pages/altas/index.tsx",
-                lineNumber: 663,
+                lineNumber: 616,
                 columnNumber: 9
             }, this)
     }, void 0, false, {
         fileName: "[project]/src/pages/altas/index.tsx",
-        lineNumber: 659,
+        lineNumber: 612,
         columnNumber: 5
     }, this);
 }

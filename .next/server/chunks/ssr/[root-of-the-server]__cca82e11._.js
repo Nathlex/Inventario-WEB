@@ -2587,6 +2587,45 @@ var __TURBOPACK__imported__module__$5b$externals$5d2f$next$2d$auth$2f$providers$
 const env = ("TURBOPACK compile-time value", "development");
 const nextBasePath = process.env.NEXT_BASE_PATH;
 const basePath = ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : nextBasePath || "";
+const AZURE_SCOPES = `openid email profile offline_access api://${process.env.AZURE_AD_CLIENT_ID}/acceso_backend`;
+async function refreshAccessToken(token) {
+    try {
+        if (!token.refresh_token) {
+            throw new Error("No hay refresh_token disponible");
+        }
+        const url = `https://login.microsoftonline.com/${process.env.AZURE_AD_TENANT_ID}/oauth2/v2.0/token`;
+        const response = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({
+                client_id: process.env.AZURE_AD_CLIENT_ID,
+                client_secret: process.env.AZURE_AD_CLIENT_SECRET,
+                grant_type: "refresh_token",
+                refresh_token: token.refresh_token,
+                scope: AZURE_SCOPES
+            })
+        });
+        const refreshedTokens = await response.json();
+        if (!response.ok) {
+            throw refreshedTokens;
+        }
+        return {
+            ...token,
+            access_token: refreshedTokens.access_token,
+            id_token: refreshedTokens.id_token ?? token.id_token,
+            accessTokenExpires: Date.now() + Number(refreshedTokens.expires_in ?? 3600) * 1000,
+            refresh_token: refreshedTokens.refresh_token ?? token.refresh_token,
+            error: undefined
+        };
+    } catch  {
+        return {
+            ...token,
+            error: "RefreshAccessTokenError"
+        };
+    }
+}
 const authOptions = {
     providers: [
         (0, __TURBOPACK__imported__module__$5b$externals$5d2f$next$2d$auth$2f$providers$2f$azure$2d$ad__$5b$external$5d$__$28$next$2d$auth$2f$providers$2f$azure$2d$ad$2c$__cjs$29$__["default"])({
@@ -2595,8 +2634,7 @@ const authOptions = {
             tenantId: process.env.AZURE_AD_TENANT_ID,
             authorization: {
                 params: {
-                    //Solicita la identidad básica del usuario y un token de acceso específico para autenticar
-                    scope: `openid email profile api://${process.env.AZURE_AD_CLIENT_ID}/acceso_backend`
+                    scope: AZURE_SCOPES
                 }
             }
         })
@@ -2635,13 +2673,24 @@ const authOptions = {
             ;
         },
         async jwt ({ token, account, profile }) {
-            if (profile?.oid) token.sub = profile.oid;
-            if (profile?.name) token.name = profile.name;
-            if (profile?.picture) token.image = profile.picture;
-            if (profile?.preferred_username) token.preferred_username = profile.preferred_username;
-            if (account?.id_token) token.id_token = account.id_token;
-            if (account?.access_token) token.access_token = account.access_token;
-            return token;
+            if (account) {
+                if (profile?.oid) token.sub = profile.oid;
+                if (profile?.name) token.name = profile.name;
+                if (profile?.picture) token.image = profile.picture;
+                if (profile?.preferred_username) token.preferred_username = profile.preferred_username;
+                return {
+                    ...token,
+                    id_token: account.id_token,
+                    access_token: account.access_token,
+                    refresh_token: account.refresh_token,
+                    accessTokenExpires: account.expires_at ? account.expires_at * 1000 : Date.now() + 60 * 60 * 1000,
+                    error: undefined
+                };
+            }
+            if (token.accessTokenExpires && Date.now() < token.accessTokenExpires - 60_000) {
+                return token;
+            }
+            return await refreshAccessToken(token);
         },
         async session ({ session, token }) {
             if (session.user) {
@@ -2650,21 +2699,11 @@ const authOptions = {
                 session.user.preferred_username = token.preferred_username;
                 session.user.access_token = token.access_token;
             }
+            session.error = token.error;
             return session;
         }
     },
-    /*     cookies: {
-        sessionToken: {
-            name: `__Secure-next-auth.session-token`,
-            options: {
-                httpOnly: true,
-                sameSite: "lax",
-                secure: process.env.NODE_ENV === "production" ? true : false,
-                path: `${process.env.NEXT_PUBLIC_REDIRECT_URL}`,
-                domain: '',
-            },
-        }
-    }, */ events: {}
+    events: {}
 };
 const __TURBOPACK__default__export__ = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$next$2d$auth__$5b$external$5d$__$28$next$2d$auth$2c$__cjs$29$__["default"])(authOptions);
 }),

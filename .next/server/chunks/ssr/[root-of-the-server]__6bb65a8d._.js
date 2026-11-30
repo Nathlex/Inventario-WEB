@@ -94,6 +94,13 @@ var __turbopack_async_dependencies__ = __turbopack_handle_async_dependencies__([
 ;
 ;
 const apiBaseUrl = ("TURBOPACK compile-time value", "http://localhost:3000") || "http://localhost:5000/";
+const loginPath = ("TURBOPACK compile-time value", "/inventarioit-staging") || (("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : "/");
+let isSigningOut = false;
+async function forceSignOut() {
+    if ("TURBOPACK compile-time truthy", 1) return;
+    //TURBOPACK unreachable
+    ;
+}
 const apiClient = __TURBOPACK__imported__module__$5b$externals$5d2f$axios__$5b$external$5d$__$28$axios$2c$__esm_import$29$__["default"].create({
     baseURL: apiBaseUrl,
     headers: {
@@ -104,6 +111,10 @@ const apiClient = __TURBOPACK__imported__module__$5b$externals$5d2f$axios__$5b$e
 apiClient.interceptors.request.use(async (config)=>{
     try {
         const session = await (0, __TURBOPACK__imported__module__$5b$externals$5d2f$next$2d$auth$2f$react__$5b$external$5d$__$28$next$2d$auth$2f$react$2c$__cjs$29$__["getSession"])();
+        if (session?.error === "RefreshAccessTokenError") {
+            await forceSignOut();
+            return Promise.reject(new Error("Sesión expirada. Redirigiendo al inicio de sesión..."));
+        }
         const token = session?.user?.access_token;
         if (token) {
             config.headers["Authorization"] = `Bearer ${token}`;
@@ -113,8 +124,9 @@ apiClient.interceptors.request.use(async (config)=>{
         return config;
     }
 });
-apiClient.interceptors.response.use((response)=>response, (error)=>{
+apiClient.interceptors.response.use((response)=>response, async (error)=>{
     if (error.response && error.response.status === 401) {
+        await forceSignOut();
         return Promise.reject(new Error("Sesión expirada. Vuelve a iniciar sesión."));
     }
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable

@@ -483,6 +483,15 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2d$auth
 ;
 ;
 const apiBaseUrl = ("TURBOPACK compile-time value", "http://localhost:3000") || "http://localhost:5000/";
+const loginPath = ("TURBOPACK compile-time value", "/inventarioit-staging") || (("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : "/");
+let isSigningOut = false;
+async function forceSignOut() {
+    if ("object" === "undefined" || isSigningOut) return;
+    isSigningOut = true;
+    await (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2d$auth$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["signOut"])({
+        callbackUrl: loginPath
+    });
+}
 const apiClient = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$client$5d$__$28$ecmascript$29$__["default"].create({
     baseURL: apiBaseUrl,
     headers: {
@@ -492,9 +501,13 @@ const apiClient = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2
 });
 apiClient.interceptors.request.use(async (config)=>{
     try {
-        var _this;
+        var _this, _this1;
         const session = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2d$auth$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["getSession"])();
-        const token = (_this = session === null || session === void 0 ? void 0 : session.user) === null || _this === void 0 ? void 0 : _this.access_token;
+        if (((_this = session) === null || _this === void 0 ? void 0 : _this.error) === "RefreshAccessTokenError") {
+            await forceSignOut();
+            return Promise.reject(new Error("Sesión expirada. Redirigiendo al inicio de sesión..."));
+        }
+        const token = (_this1 = session === null || session === void 0 ? void 0 : session.user) === null || _this1 === void 0 ? void 0 : _this1.access_token;
         if (token) {
             config.headers["Authorization"] = "Bearer ".concat(token);
         }
@@ -503,8 +516,9 @@ apiClient.interceptors.request.use(async (config)=>{
         return config;
     }
 });
-apiClient.interceptors.response.use((response)=>response, (error)=>{
+apiClient.interceptors.response.use((response)=>response, async (error)=>{
     if (error.response && error.response.status === 401) {
+        await forceSignOut();
         return Promise.reject(new Error("Sesión expirada. Vuelve a iniciar sesión."));
     }
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
@@ -7674,19 +7688,6 @@ const ASSET_GROUPS = [
     "Componente",
     "Otro"
 ];
-const INITIAL_COL_WIDTHS = {
-    checkbox: 36,
-    name: 180,
-    company: 140,
-    site: 140,
-    department: 160,
-    user: 150,
-    type: 130,
-    brand: 130,
-    serial: 150,
-    state: 110,
-    history: 60
-};
 function Movimientos() {
     _s();
     // Catalogos
@@ -7708,45 +7709,6 @@ function Movimientos() {
     const [currentPage, setCurrentPage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useState"])(1);
     const [pageSize, setPageSize] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useState"])(20);
     const [totalAssets, setTotalAssets] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useState"])(0);
-    // Column resize state
-    const [colWidths, setColWidths] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useState"])(INITIAL_COL_WIDTHS);
-    const resizingCol = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useRef"])(null);
-    const resizeStartX = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useRef"])(0);
-    const resizeStartW = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useRef"])(0);
-    const onResizeStart = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useCallback"])({
-        "Movimientos.useCallback[onResizeStart]": (col)=>({
-                "Movimientos.useCallback[onResizeStart]": (e)=>{
-                    e.preventDefault();
-                    resizingCol.current = col;
-                    resizeStartX.current = e.clientX;
-                    resizeStartW.current = colWidths[col];
-                    const onMouseMove = {
-                        "Movimientos.useCallback[onResizeStart].onMouseMove": (ev)=>{
-                            if (!resizingCol.current) return;
-                            const diff = ev.clientX - resizeStartX.current;
-                            const newW = Math.min(400, Math.max(50, resizeStartW.current + diff));
-                            setColWidths({
-                                "Movimientos.useCallback[onResizeStart].onMouseMove": (prev)=>({
-                                        ...prev,
-                                        [resizingCol.current]: newW
-                                    })
-                            }["Movimientos.useCallback[onResizeStart].onMouseMove"]);
-                        }
-                    }["Movimientos.useCallback[onResizeStart].onMouseMove"];
-                    const onMouseUp = {
-                        "Movimientos.useCallback[onResizeStart].onMouseUp": ()=>{
-                            resizingCol.current = null;
-                            document.removeEventListener("mousemove", onMouseMove);
-                            document.removeEventListener("mouseup", onMouseUp);
-                        }
-                    }["Movimientos.useCallback[onResizeStart].onMouseUp"];
-                    document.addEventListener("mousemove", onMouseMove);
-                    document.addEventListener("mouseup", onMouseUp);
-                }
-            })["Movimientos.useCallback[onResizeStart]"]
-    }["Movimientos.useCallback[onResizeStart]"], [
-        colWidths
-    ]);
     // Panel lateral de historial
     const [selectedAssetID, setSelectedAssetID] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const [refreshTrigger, setRefreshTrigger] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useState"])(0);
@@ -8449,7 +8411,7 @@ function Movimientos() {
                                 onPinnedChange: setIsSearchPinned
                             }, void 0, false, {
                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                lineNumber: 593,
+                                lineNumber: 548,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8466,7 +8428,7 @@ function Movimientos() {
                                                 className: "h-4 w-4 mr-1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 612,
+                                                lineNumber: 567,
                                                 columnNumber: 17
                                             }, this),
                                             "Generar Movimiento",
@@ -8475,13 +8437,13 @@ function Movimientos() {
                                                 children: selectedAssets.size
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 615,
+                                                lineNumber: 570,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 605,
+                                        lineNumber: 560,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -8493,18 +8455,18 @@ function Movimientos() {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 627,
+                                            lineNumber: 582,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 621,
+                                        lineNumber: 576,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                lineNumber: 604,
+                                lineNumber: 559,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8526,12 +8488,12 @@ function Movimientos() {
                                                 children: size
                                             }, size, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 642,
+                                                lineNumber: 597,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 633,
+                                        lineNumber: 588,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -8545,7 +8507,7 @@ function Movimientos() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 647,
+                                        lineNumber: 602,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -8558,12 +8520,12 @@ function Movimientos() {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 657,
+                                            lineNumber: 612,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 650,
+                                        lineNumber: 605,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -8576,24 +8538,24 @@ function Movimientos() {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 668,
+                                            lineNumber: 623,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 659,
+                                        lineNumber: 614,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                lineNumber: 632,
+                                lineNumber: 587,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                        lineNumber: 591,
+                        lineNumber: 546,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8607,121 +8569,123 @@ function Movimientos() {
                                         className: "animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 681,
+                                        lineNumber: 636,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                    lineNumber: 680,
+                                    lineNumber: 635,
                                     columnNumber: 17
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Table"], {
-                                    style: {
-                                        tableLayout: "fixed",
-                                        width: Object.values(colWidths).reduce((a, b)=>a + b, 0)
-                                    },
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("colgroup", {
-                                            children: Object.entries(colWidths).map((param)=>{
-                                                let [key, w] = param;
-                                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("col", {
-                                                    style: {
-                                                        width: w
-                                                    }
-                                                }, key, false, {
-                                                    fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                    lineNumber: 687,
-                                                    columnNumber: 23
-                                                }, this);
-                                            })
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 685,
-                                            columnNumber: 19
-                                        }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHeader"], {
-                                            className: "bg-gray-50 sticky top-0 z-10",
+                                            className: "bg-gray-50 sticky top-0",
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableRow"], {
                                                 children: [
-                                                    {
-                                                        key: "checkbox",
-                                                        label: ""
-                                                    },
-                                                    {
-                                                        key: "name",
-                                                        label: "NOMBRE"
-                                                    },
-                                                    {
-                                                        key: "company",
-                                                        label: "COMPAÑIA"
-                                                    },
-                                                    {
-                                                        key: "site",
-                                                        label: "SITE"
-                                                    },
-                                                    {
-                                                        key: "department",
-                                                        label: "DEPARTAMENTO"
-                                                    },
-                                                    {
-                                                        key: "user",
-                                                        label: "USUARIO"
-                                                    },
-                                                    {
-                                                        key: "type",
-                                                        label: "TIPO"
-                                                    },
-                                                    {
-                                                        key: "brand",
-                                                        label: "MARCA"
-                                                    },
-                                                    {
-                                                        key: "serial",
-                                                        label: "SERIE"
-                                                    },
-                                                    {
-                                                        key: "state",
-                                                        label: "ESTADO"
-                                                    },
-                                                    {
-                                                        key: "history",
-                                                        label: "HIST."
-                                                    }
-                                                ].map((col)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
-                                                        className: "font-semibold text-gray-700 relative select-none overflow-hidden text-ellipsis whitespace-nowrap",
-                                                        style: {
-                                                            width: colWidths[col.key]
-                                                        },
-                                                        children: [
-                                                            col.key === "checkbox" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$checkbox$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Checkbox"], {
-                                                                checked: isAllSelected,
-                                                                onCheckedChange: handleSelectAll
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 711,
-                                                                columnNumber: 29
-                                                            }, this) : col.label,
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                onMouseDown: onResizeStart(col.key),
-                                                                className: "absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize hover:bg-blue-400 active:bg-blue-500"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 718,
-                                                                columnNumber: 27
-                                                            }, this)
-                                                        ]
-                                                    }, col.key, true, {
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "w-9",
+                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$checkbox$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Checkbox"], {
+                                                            checked: isAllSelected,
+                                                            onCheckedChange: handleSelectAll
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                            lineNumber: 643,
+                                                            columnNumber: 25
+                                                        }, this)
+                                                    }, void 0, false, {
                                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                        lineNumber: 705,
-                                                        columnNumber: 25
-                                                    }, this))
-                                            }, void 0, false, {
+                                                        lineNumber: 642,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "font-semibold text-gray-700",
+                                                        children: "Nombre"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                        lineNumber: 648,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "font-semibold text-gray-700",
+                                                        children: "Compañía"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                        lineNumber: 651,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "font-semibold text-gray-700",
+                                                        children: "Site"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                        lineNumber: 654,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "font-semibold text-gray-700",
+                                                        children: "Departamento"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                        lineNumber: 657,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "font-semibold text-gray-700",
+                                                        children: "Usuario"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                        lineNumber: 660,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "font-semibold text-gray-700",
+                                                        children: "Tipo"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                        lineNumber: 663,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "font-semibold text-gray-700",
+                                                        children: "Marca"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                        lineNumber: 666,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "font-semibold text-gray-700",
+                                                        children: "Serie"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                        lineNumber: 669,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "font-semibold text-gray-700",
+                                                        children: "Estado"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                        lineNumber: 672,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
+                                                        className: "font-semibold text-gray-700 w-14",
+                                                        children: "Hist."
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/pages/movimientos/index.tsx",
+                                                        lineNumber: 675,
+                                                        columnNumber: 23
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 691,
+                                                lineNumber: 641,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 690,
+                                            lineNumber: 640,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -8732,12 +8696,12 @@ function Movimientos() {
                                                     children: "No se encontraron activos"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                    lineNumber: 730,
+                                                    lineNumber: 684,
                                                     columnNumber: 25
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 729,
+                                                lineNumber: 683,
                                                 columnNumber: 23
                                             }, this) : paginatedAssets.map((asset)=>{
                                                 var _asset_company, _asset_site, _asset_depart, _asset_user, _asset_productType, _asset_assetDetail, _asset_assetDetail1, _asset_assetStateInfo;
@@ -8746,7 +8710,6 @@ function Movimientos() {
                                                     className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["cn"])("hover:bg-gray-50", selectedAssets.has(asset.assetID) && "bg-blue-50", selectedAssetID === asset.assetID && "bg-amber-50", isBaja && "opacity-60 bg-red-50/50"),
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
                                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$checkbox$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Checkbox"], {
                                                                 checked: selectedAssets.has(asset.assetID),
                                                                 onCheckedChange: (checked)=>handleSelectAsset(asset.assetID, !!checked),
@@ -8754,102 +8717,94 @@ function Movimientos() {
                                                                 title: isBaja ? "Activo dado de baja - no se permiten movimientos" : undefined
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 751,
-                                                                columnNumber: 29
+                                                                lineNumber: 705,
+                                                                columnNumber: 31
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 750,
-                                                            columnNumber: 27
+                                                            lineNumber: 704,
+                                                            columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
-                                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "font-medium text-gray-900 truncate block",
-                                                                children: asset.name
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 761,
-                                                                columnNumber: 29
-                                                            }, this)
+                                                            className: "font-medium text-gray-900",
+                                                            children: asset.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 760,
-                                                            columnNumber: 27
+                                                            lineNumber: 718,
+                                                            columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
+                                                            className: "text-sm text-gray-700",
                                                             children: ((_asset_company = asset.company) === null || _asset_company === void 0 ? void 0 : _asset_company.description) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 765,
-                                                            columnNumber: 27
+                                                            lineNumber: 721,
+                                                            columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
+                                                            className: "text-sm text-gray-700",
                                                             children: ((_asset_site = asset.site) === null || _asset_site === void 0 ? void 0 : _asset_site.name) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 768,
-                                                            columnNumber: 27
+                                                            lineNumber: 724,
+                                                            columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
+                                                            className: "text-sm text-gray-700",
                                                             children: ((_asset_depart = asset.depart) === null || _asset_depart === void 0 ? void 0 : _asset_depart.Name) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 771,
-                                                            columnNumber: 27
+                                                            lineNumber: 727,
+                                                            columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
+                                                            className: "text-sm text-gray-700",
                                                             children: ((_asset_user = asset.user) === null || _asset_user === void 0 ? void 0 : _asset_user.name) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 774,
-                                                            columnNumber: 27
+                                                            lineNumber: 730,
+                                                            columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
+                                                            className: "text-sm text-gray-700",
                                                             children: ((_asset_productType = asset.productType) === null || _asset_productType === void 0 ? void 0 : _asset_productType.name) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 777,
-                                                            columnNumber: 27
+                                                            lineNumber: 733,
+                                                            columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
+                                                            className: "text-sm text-gray-600",
                                                             children: ((_asset_assetDetail = asset.assetDetail) === null || _asset_assetDetail === void 0 ? void 0 : _asset_assetDetail.productManuf) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 780,
-                                                            columnNumber: 27
+                                                            lineNumber: 736,
+                                                            columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
+                                                            className: "text-xs font-mono text-gray-600",
                                                             children: ((_asset_assetDetail1 = asset.assetDetail) === null || _asset_assetDetail1 === void 0 ? void 0 : _asset_assetDetail1.serialNum) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 783,
-                                                            columnNumber: 27
+                                                            lineNumber: 739,
+                                                            columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
+                                                            className: "text-sm",
                                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["cn"])(isBaja && "text-red-600 font-semibold"),
                                                                 children: ((_asset_assetStateInfo = asset.assetStateInfo) === null || _asset_assetStateInfo === void 0 ? void 0 : _asset_assetStateInfo.name) || "-"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 787,
-                                                                columnNumber: 29
+                                                                lineNumber: 743,
+                                                                columnNumber: 31
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 786,
-                                                            columnNumber: 27
+                                                            lineNumber: 742,
+                                                            columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
-                                                            className: "overflow-hidden text-ellipsis whitespace-nowrap",
                                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Button"], {
                                                                 variant: "ghost",
                                                                 size: "icon",
@@ -8860,40 +8815,40 @@ function Movimientos() {
                                                                     className: "h-4 w-4 text-gray-500"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                    lineNumber: 801,
-                                                                    columnNumber: 31
+                                                                    lineNumber: 759,
+                                                                    columnNumber: 33
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 794,
-                                                                columnNumber: 29
+                                                                lineNumber: 752,
+                                                                columnNumber: 31
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 793,
-                                                            columnNumber: 27
+                                                            lineNumber: 751,
+                                                            columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, asset.assetID, true, {
                                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                    lineNumber: 741,
-                                                    columnNumber: 25
+                                                    lineNumber: 695,
+                                                    columnNumber: 27
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 727,
+                                            lineNumber: 681,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                    lineNumber: 684,
+                                    lineNumber: 639,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                lineNumber: 676,
+                                lineNumber: 631,
                                 columnNumber: 13
                             }, this),
                             selectedAssetID && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8907,7 +8862,7 @@ function Movimientos() {
                                                 children: "Historial del Activo"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 817,
+                                                lineNumber: 775,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -8919,18 +8874,18 @@ function Movimientos() {
                                                     className: "h-4 w-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                    lineNumber: 826,
+                                                    lineNumber: 784,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 820,
+                                                lineNumber: 778,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 816,
+                                        lineNumber: 774,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$MovementHistoryTable$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["MovementHistoryTable"], {
@@ -8939,19 +8894,19 @@ function Movimientos() {
                                         onMovementUpdated: ()=>loadAssets()
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 829,
+                                        lineNumber: 787,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                lineNumber: 815,
+                                lineNumber: 773,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                        lineNumber: 674,
+                        lineNumber: 629,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$BulkMovementModal$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["BulkMovementModal"], {
@@ -8962,7 +8917,7 @@ function Movimientos() {
                         onSuccess: handleBulkMovementSuccess
                     }, void 0, false, {
                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                        lineNumber: 839,
+                        lineNumber: 797,
                         columnNumber: 11
                     }, this),
                     reportConfig && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$DeliveryReportModal$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["DeliveryReportModal"], {
@@ -8983,22 +8938,22 @@ function Movimientos() {
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                        lineNumber: 849,
+                        lineNumber: 807,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                lineNumber: 588,
+                lineNumber: 543,
                 columnNumber: 9
             }, this)
     }, void 0, false, {
         fileName: "[project]/src/pages/movimientos/index.tsx",
-        lineNumber: 581,
+        lineNumber: 536,
         columnNumber: 5
     }, this);
 }
-_s(Movimientos, "cY847PZzP8A7PD9+ywjQ3f62M64=");
+_s(Movimientos, "6xEDLVw7YbAfNq+g//uDSSGxdJI=");
 _c = Movimientos;
 var _c;
 __turbopack_context__.k.register(_c, "Movimientos");

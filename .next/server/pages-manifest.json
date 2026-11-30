@@ -7,7 +7,6 @@
   "/dashboard": "pages/dashboard.js",
   "/historial": "pages/historial.js",
   "/movimientos": "pages/movimientos.js",
-  "/permisos": "pages/permisos.js",
   "/reportes": "pages/reportes.js",
   "/roles": "pages/roles.js",
   "/usuarios": "pages/usuarios.js"

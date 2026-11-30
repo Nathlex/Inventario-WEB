@@ -1,5 +1,5 @@
 import { MainLayout } from "@/components/MainLayout";
-import { useEffect, useState, useMemo, useRef, useCallback } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import { ProductType, AssetState, Company, Asset, Vendor } from "@/types";
 import api from "@/lib/api";
 import { BulkMovementModal, MovementResult } from "@/components/BulkMovementModal";
@@ -32,20 +32,6 @@ import { toast } from "sonner";
 
 const ASSET_GROUPS = ["Equipo", "Accesorio", "Componente", "Otro"] as const;
 
-const INITIAL_COL_WIDTHS: Record<string, number> = {
-  checkbox: 36,
-  name: 180,
-  company: 140,
-  site: 140,
-  department: 160,
-  user: 150,
-  type: 130,
-  brand: 130,
-  serial: 150,
-  state: 110,
-  history: 60,
-};
-
 export default function Movimientos() {
   // Catalogos
   const [productTypes, setProductTypes] = useState<ProductType[]>([]);
@@ -70,37 +56,6 @@ export default function Movimientos() {
   const [pageSize, setPageSize] = useState(20);
   const [totalAssets, setTotalAssets] = useState(0);
 
-  // Column resize state
-  const [colWidths, setColWidths] = useState<Record<string, number>>(INITIAL_COL_WIDTHS);
-  const resizingCol = useRef<string | null>(null);
-  const resizeStartX = useRef(0);
-  const resizeStartW = useRef(0);
-
-  const onResizeStart = useCallback(
-    (col: string) => (e: React.MouseEvent) => {
-      e.preventDefault();
-      resizingCol.current = col;
-      resizeStartX.current = e.clientX;
-      resizeStartW.current = colWidths[col];
-
-      const onMouseMove = (ev: MouseEvent) => {
-        if (!resizingCol.current) return;
-        const diff = ev.clientX - resizeStartX.current;
-        const newW = Math.min(400, Math.max(50, resizeStartW.current + diff));
-        setColWidths((prev) => ({ ...prev, [resizingCol.current!]: newW }));
-      };
-
-      const onMouseUp = () => {
-        resizingCol.current = null;
-        document.removeEventListener("mousemove", onMouseMove);
-        document.removeEventListener("mouseup", onMouseUp);
-      };
-
-      document.addEventListener("mousemove", onMouseMove);
-      document.addEventListener("mouseup", onMouseUp);
-    },
-    [colWidths]
-  );
 
   // Panel lateral de historial
   const [selectedAssetID, setSelectedAssetID] = useState<number | null>(null);
@@ -681,46 +636,45 @@ export default function Movimientos() {
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
                 </div>
               ) : (
-                <Table style={{ tableLayout: "fixed", width: Object.values(colWidths).reduce((a, b) => a + b, 0) }}>
-                  <colgroup>
-                    {Object.entries(colWidths).map(([key, w]) => (
-                      <col key={key} style={{ width: w }} />
-                    ))}
-                  </colgroup>
-                  <TableHeader className="bg-gray-50 sticky top-0 z-10">
+                <Table>
+                  <TableHeader className="bg-gray-50 sticky top-0">
                     <TableRow>
-                      {[
-                        { key: "checkbox", label: "" },
-                        { key: "name", label: "NOMBRE" },
-                        { key: "company", label: "COMPAÑIA" },
-                        { key: "site", label: "SITE" },
-                        { key: "department", label: "DEPARTAMENTO" },
-                        { key: "user", label: "USUARIO" },
-                        { key: "type", label: "TIPO" },
-                        { key: "brand", label: "MARCA" },
-                        { key: "serial", label: "SERIE" },
-                        { key: "state", label: "ESTADO" },
-                        { key: "history", label: "HIST." },
-                      ].map((col) => (
-                        <TableHead
-                          key={col.key}
-                          className="font-semibold text-gray-700 relative select-none overflow-hidden text-ellipsis whitespace-nowrap"
-                          style={{ width: colWidths[col.key] }}
-                        >
-                          {col.key === "checkbox" ? (
-                            <Checkbox
-                              checked={isAllSelected}
-                              onCheckedChange={handleSelectAll}
-                            />
-                          ) : (
-                            col.label
-                          )}
-                          <span
-                            onMouseDown={onResizeStart(col.key)}
-                            className="absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize hover:bg-blue-400 active:bg-blue-500"
-                          />
-                        </TableHead>
-                      ))}
+                      <TableHead className="w-9">
+                        <Checkbox
+                          checked={isAllSelected}
+                          onCheckedChange={handleSelectAll}
+                        />
+                      </TableHead>
+                      <TableHead className="font-semibold text-gray-700">
+                        Nombre
+                      </TableHead>
+                      <TableHead className="font-semibold text-gray-700">
+                        Compañía
+                      </TableHead>
+                      <TableHead className="font-semibold text-gray-700">
+                        Site
+                      </TableHead>
+                      <TableHead className="font-semibold text-gray-700">
+                        Departamento
+                      </TableHead>
+                      <TableHead className="font-semibold text-gray-700">
+                        Usuario
+                      </TableHead>
+                      <TableHead className="font-semibold text-gray-700">
+                        Tipo
+                      </TableHead>
+                      <TableHead className="font-semibold text-gray-700">
+                        Marca
+                      </TableHead>
+                      <TableHead className="font-semibold text-gray-700">
+                        Serie
+                      </TableHead>
+                      <TableHead className="font-semibold text-gray-700">
+                        Estado
+                      </TableHead>
+                      <TableHead className="font-semibold text-gray-700 w-14">
+                        Hist.
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
 
@@ -738,70 +692,74 @@ export default function Movimientos() {
                       paginatedAssets.map((asset) => {
                         const isBaja = isAssetBaja(asset);
                         return (
-                        <TableRow
-                          key={asset.assetID}
-                          className={cn(
-                            "hover:bg-gray-50",
-                            selectedAssets.has(asset.assetID) && "bg-blue-50",
-                            selectedAssetID === asset.assetID && "bg-amber-50",
-                            isBaja && "opacity-60 bg-red-50/50"
-                          )}
-                        >
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            <Checkbox
-                              checked={selectedAssets.has(asset.assetID)}
-                              onCheckedChange={(checked) =>
-                                handleSelectAsset(asset.assetID, !!checked)
-                              }
-                              disabled={isBaja}
-                              title={isBaja ? "Activo dado de baja - no se permiten movimientos" : undefined}
-                            />
-                          </TableCell>
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            <span className="font-medium text-gray-900 truncate block">
+                          <TableRow
+                            key={asset.assetID}
+                            className={cn(
+                              "hover:bg-gray-50",
+                              selectedAssets.has(asset.assetID) && "bg-blue-50",
+                              selectedAssetID === asset.assetID && "bg-amber-50",
+                              isBaja && "opacity-60 bg-red-50/50"
+                            )}
+                          >
+                            <TableCell>
+                              <Checkbox
+                                checked={selectedAssets.has(asset.assetID)}
+                                onCheckedChange={(checked) =>
+                                  handleSelectAsset(asset.assetID, !!checked)
+                                }
+                                disabled={isBaja}
+                                title={
+                                  isBaja
+                                    ? "Activo dado de baja - no se permiten movimientos"
+                                    : undefined
+                                }
+                              />
+                            </TableCell>
+                            <TableCell className="font-medium text-gray-900">
                               {asset.name}
-                            </span>
-                          </TableCell>
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            {asset.company?.description || "-"}
-                          </TableCell>
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            {asset.site?.name || "-"}
-                          </TableCell>
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            {asset.depart?.Name || "-"}
-                          </TableCell>
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            {asset.user?.name || "-"}
-                          </TableCell>
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            {asset.productType?.name || "-"}
-                          </TableCell>
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            {asset.assetDetail?.productManuf || "-"}
-                          </TableCell>
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            {asset.assetDetail?.serialNum || "-"}
-                          </TableCell>
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            <span className={cn(
-                              isBaja && "text-red-600 font-semibold"
-                            )}>
-                              {asset.assetStateInfo?.name || "-"}
-                            </span>
-                          </TableCell>
-                          <TableCell className="overflow-hidden text-ellipsis whitespace-nowrap">
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-7 w-7"
-                              title="Ver historial"
-                              onClick={() => handleViewHistory(asset.assetID)}
-                            >
-                              <ArrowRightLeft className="h-4 w-4 text-gray-500" />
-                            </Button>
-                          </TableCell>
-                        </TableRow>
+                            </TableCell>
+                            <TableCell className="text-sm text-gray-700">
+                              {asset.company?.description || "-"}
+                            </TableCell>
+                            <TableCell className="text-sm text-gray-700">
+                              {asset.site?.name || "-"}
+                            </TableCell>
+                            <TableCell className="text-sm text-gray-700">
+                              {asset.depart?.Name || "-"}
+                            </TableCell>
+                            <TableCell className="text-sm text-gray-700">
+                              {asset.user?.name || "-"}
+                            </TableCell>
+                            <TableCell className="text-sm text-gray-700">
+                              {asset.productType?.name || "-"}
+                            </TableCell>
+                            <TableCell className="text-sm text-gray-600">
+                              {asset.assetDetail?.productManuf || "-"}
+                            </TableCell>
+                            <TableCell className="text-xs font-mono text-gray-600">
+                              {asset.assetDetail?.serialNum || "-"}
+                            </TableCell>
+                            <TableCell className="text-sm">
+                              <span
+                                className={cn(
+                                  isBaja && "text-red-600 font-semibold"
+                                )}
+                              >
+                                {asset.assetStateInfo?.name || "-"}
+                              </span>
+                            </TableCell>
+                            <TableCell>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-7 w-7"
+                                title="Ver historial"
+                                onClick={() => handleViewHistory(asset.assetID)}
+                              >
+                                <ArrowRightLeft className="h-4 w-4 text-gray-500" />
+                              </Button>
+                            </TableCell>
+                          </TableRow>
                         );
                       })
                     )}
