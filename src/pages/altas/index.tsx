@@ -37,11 +37,50 @@ import {
   FileText,
   Pencil,
   RefreshCw,
+  UserCheck,
+  MapPin,
+  Building2,
+  CheckCircle2,
+  Shield,
+  Wrench,
+  ArrowDownCircle,
+  CircleDot,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 const ASSET_GROUPS = ["Equipo", "Accesorio", "Componente", "Otro"] as const;
+
+const stateConfig: Record<
+  string,
+  { color: string; bgColor: string; icon: React.ReactNode }
+> = {
+  Stock: {
+    color: "text-emerald-700",
+    bgColor: "bg-emerald-100",
+    icon: <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />,
+  },
+  Asignado: {
+    color: "text-cyan-700",
+    bgColor: "bg-cyan-100",
+    icon: <UserCheck className="h-3.5 w-3.5 shrink-0" />,
+  },
+  Baja: {
+    color: "text-red-700",
+    bgColor: "bg-red-100",
+    icon: <ArrowDownCircle className="h-3.5 w-3.5 shrink-0" />,
+  },
+  Resguardo: {
+    color: "text-amber-700",
+    bgColor: "bg-amber-100",
+    icon: <Shield className="h-3.5 w-3.5 shrink-0" />,
+  },
+  Mantenimiento: {
+    color: "text-orange-700",
+    bgColor: "bg-orange-100",
+    icon: <Wrench className="h-3.5 w-3.5 shrink-0" />,
+  },
+};
 
 export default function Altas() {
   const { loading: permissionsLoading, hasPermission } = usePermissions();
@@ -767,8 +806,15 @@ export default function Altas() {
                     </TableRow>
                   ) : (
                     paginatedAssets.map((asset) => {
-                      const isBaja = asset.assetStateInfo?.name === "Baja";
+                      const stateName = asset.assetStateInfo?.name || "";
+                      const isBaja = stateName === "Baja";
                       const isEditDisabled = isBaja || isConsultor;
+                      const badge = stateConfig[stateName] || {
+                        color: "text-gray-700",
+                        bgColor: "bg-gray-100",
+                        icon: <CircleDot className="h-3.5 w-3.5 shrink-0" />,
+                      };
+
                       return (
                         <TableRow
                           key={asset.assetID}
@@ -816,34 +862,89 @@ export default function Altas() {
                               {asset.name}
                             </button>
                           </TableCell>
+
                           <TableCell className="text-sm text-gray-700">
-                            {asset.company?.description || "-"}
+                            {asset.company?.description || (
+                              <span className="text-gray-400">-</span>
+                            )}
                           </TableCell>
-                          <TableCell className="text-sm text-gray-700">
-                            {asset.site?.name || "-"}
-                          </TableCell>
-                          <TableCell className="text-sm text-gray-700">
-                            {asset.depart?.Name || "-"}
-                          </TableCell>
-                          <TableCell className="text-sm text-gray-700">
-                            {asset.user?.name || "-"}
-                          </TableCell>
-                          <TableCell className="text-sm text-gray-700">
-                            {asset.productType?.name || "-"}
-                          </TableCell>
-                          <TableCell className="text-sm text-gray-600">
-                            {asset.assetDetail?.productManuf || "-"}
-                          </TableCell>
-                          <TableCell className="text-sm text-gray-600">
-                            {asset.assetDetail?.model || "-"}
-                          </TableCell>
-                          <TableCell className="text-xs font-mono text-gray-600">
-                            {asset.assetDetail?.serialNum || "-"}
-                          </TableCell>
+
                           <TableCell className="text-sm">
-                            <span className={cn(isBaja && "text-red-600 font-semibold")}>
-                              {asset.assetStateInfo?.name || "-"}
-                            </span>
+                            {asset.site?.name ? (
+                              <div className="flex items-center gap-1.5">
+                                <MapPin className="h-3.5 w-3.5 text-gray-400 shrink-0" />
+                                <span className="text-gray-700">{asset.site.name}</span>
+                              </div>
+                            ) : (
+                              <span className="text-gray-400">-</span>
+                            )}
+                          </TableCell>
+
+                          <TableCell className="text-sm">
+                            {asset.depart?.Name ? (
+                              <div className="flex items-center gap-1.5">
+                                <Building2 className="h-3.5 w-3.5 text-gray-400 shrink-0" />
+                                <span className="text-gray-700">{asset.depart.Name}</span>
+                              </div>
+                            ) : (
+                              <span className="text-gray-400">-</span>
+                            )}
+                          </TableCell>
+
+                          <TableCell className="text-sm">
+                            {asset.user?.name ? (
+                              <div className="flex items-center gap-1.5">
+                                <UserCheck className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                                <span className="text-gray-700">{asset.user.name}</span>
+                              </div>
+                            ) : (
+                              <span className="text-gray-400">-</span>
+                            )}
+                          </TableCell>
+
+                          <TableCell className="text-sm text-gray-700">
+                            {asset.productType?.name || (
+                              <span className="text-gray-400">-</span>
+                            )}
+                          </TableCell>
+
+                          <TableCell className="text-sm text-gray-600">
+                            {asset.assetDetail?.productManuf || (
+                              <span className="text-gray-400">-</span>
+                            )}
+                          </TableCell>
+
+                          <TableCell className="text-sm text-gray-600">
+                            {asset.assetDetail?.model || (
+                              <span className="text-gray-400">-</span>
+                            )}
+                          </TableCell>
+
+                          <TableCell className="text-sm">
+                            {asset.assetDetail?.serialNum ? (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-mono whitespace-nowrap">
+                                {asset.assetDetail.serialNum}
+                              </span>
+                            ) : (
+                              <span className="text-gray-400">-</span>
+                            )}
+                          </TableCell>
+
+                          <TableCell>
+                            {stateName ? (
+                              <span
+                                className={cn(
+                                  "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap",
+                                  badge.bgColor,
+                                  badge.color
+                                )}
+                              >
+                                {badge.icon}
+                                {stateName}
+                              </span>
+                            ) : (
+                              <span className="text-gray-400">-</span>
+                            )}
                           </TableCell>
                         </TableRow>
                       );
