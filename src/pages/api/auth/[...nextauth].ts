@@ -4,6 +4,51 @@ import AzureADProvider from "next-auth/providers/azure-ad";
 const env = process.env.NODE_ENV;
 const nextBasePath = process.env.NEXT_BASE_PATH;
 const basePath = env === "production" ? nextBasePath || "/inventarioit" : nextBasePath || "";
+const AZURE_SCOPES = `openid email profile offline_access api://${process.env.AZURE_AD_CLIENT_ID}/acceso_backend`;
+
+async function refreshAccessToken(token: any) {
+  try {
+    if (!token.refresh_token) {
+      throw new Error("No hay refresh_token disponible");
+    }
+
+    const url = `https://login.microsoftonline.com/${process.env.AZURE_AD_TENANT_ID}/oauth2/v2.0/token`;
+
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        client_id: process.env.AZURE_AD_CLIENT_ID as string,
+        client_secret: process.env.AZURE_AD_CLIENT_SECRET as string,
+        grant_type: "refresh_token",
+        refresh_token: token.refresh_token,
+        scope: AZURE_SCOPES,
+      }),
+    });
+
+    const refreshedTokens = await response.json();
+
+    if (!response.ok) {
+      throw refreshedTokens;
+    }
+
+    return {
+      ...token,
+      access_token: refreshedTokens.access_token,
+      id_token: refreshedTokens.id_token ?? token.id_token,
+      accessTokenExpires: Date.now() + Number(refreshedTokens.expires_in ?? 3600) * 1000,
+      refresh_token: refreshedTokens.refresh_token ?? token.refresh_token,
+      error: undefined,
+    };
+  } catch {
+    return {
+      ...token,
+      error: "RefreshAccessTokenError",
+    };
+  }
+}
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -13,8 +58,7 @@ export const authOptions: NextAuthOptions = {
       tenantId: process.env.AZURE_AD_TENANT_ID as string,
       authorization: {
         params: {
-        //Solicita la identidad básica del usuario y un token de acceso específico para autenticar
-          scope: `openid email profile api://${process.env.AZURE_AD_CLIENT_ID}/acceso_backend`,
+        scope: AZURE_SCOPES,
         },
       },
     }),
@@ -54,38 +98,43 @@ export const authOptions: NextAuthOptions = {
       }
     },
     async jwt({ token, account, profile }: any) {
-      if (profile?.oid) token.sub = profile.oid as string;
-      if (profile?.name) token.name = profile.name as string;
-      if ((profile as any)?.picture) token.image = (profile as any).picture;
-      if ((profile as any)?.preferred_username) token.preferred_username = (profile as any).preferred_username;
-      if (account?.id_token) token.id_token = account.id_token;
-      if (account?.access_token) token.access_token = account.access_token;
+      if (account) {
+        if (profile?.oid) token.sub = profile.oid as string;
+        if (profile?.name) token.name = profile.name as string;
+        if ((profile as any)?.picture) token.image = (profile as any).picture;
+        if ((profile as any)?.preferred_username) token.preferred_username = (profile as any).preferred_username;
 
-      return token;
+        return {
+          ...token,
+          id_token: account.id_token,
+          access_token: account.access_token,
+          refresh_token: account.refresh_token,
+          accessTokenExpires: account.expires_at
+            ? account.expires_at * 1000
+            : Date.now() + 60 * 60 * 1000,
+          error: undefined,
+        };
+      }
+
+      if (token.accessTokenExpires && Date.now() < token.accessTokenExpires - 60_000) {
+        return token;
+      }
+
+      return await refreshAccessToken(token);
     },
     async session({ session, token }: any) {
-      if(session.user){
+      if (session.user) {
         session.user.id = token.sub as string;
         session.user.id_token = token?.id_token as string;
         session.user.preferred_username = token.preferred_username as string;
         (session.user as any).access_token = token.access_token;
       }
+      session.error = token.error;
 
       return session;
     },
   },
-  /*     cookies: {
-        sessionToken: {
-            name: `__Secure-next-auth.session-token`,
-            options: {
-                httpOnly: true,
-                sameSite: "lax",
-                secure: process.env.NODE_ENV === "production" ? true : false,
-                path: `${process.env.NEXT_PUBLIC_REDIRECT_URL}`,
-                domain: '',
-            },
-        }
-    }, */
+ 
   events: {},
 };
 

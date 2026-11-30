@@ -1,8 +1,19 @@
 import axios from "axios";
-import { getSession } from "next-auth/react";
+import { getSession, signOut } from "next-auth/react";
 import { User, Movement, CreateMovementDto, Department } from "@/types";
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API || "http://localhost:5000/";
+const loginPath =
+  process.env.NEXT_PUBLIC_BASE_PATH ||
+  (process.env.NODE_ENV === "production" ? "/inventarioit" : "/");
+
+let isSigningOut = false;
+
+async function forceSignOut() {
+  if (typeof window === "undefined" || isSigningOut) return;
+  isSigningOut = true;
+  await signOut({ callbackUrl: loginPath });
+}
 
 const apiClient = axios.create({
   baseURL: apiBaseUrl,
@@ -15,6 +26,12 @@ const apiClient = axios.create({
 apiClient.interceptors.request.use(async (config) => {
   try {
     const session = await getSession();
+
+    if ((session as any)?.error === "RefreshAccessTokenError") {
+      await forceSignOut();
+      return Promise.reject(new Error("Sesión expirada. Redirigiendo al inicio de sesión..."));
+    }
+
     const token = (session?.user as any)?.access_token;
 
     if (token) {
@@ -29,8 +46,9 @@ apiClient.interceptors.request.use(async (config) => {
 
 apiClient.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
     if (error.response && error.response.status === 401) {
+      await forceSignOut();
       return Promise.reject(new Error("Sesión expirada. Vuelve a iniciar sesión."));
     }
 

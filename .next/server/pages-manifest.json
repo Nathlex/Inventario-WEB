@@ -4,5 +4,11 @@
   "/_document": "pages/_document.js",
   "/altas": "pages/altas.js",
   "/api/auth/[...nextauth]": "pages/api/auth/[...nextauth].js",
-  "/dashboard": "pages/dashboard.js"
+  "/dashboard": "pages/dashboard.js",
+  "/historial": "pages/historial.js",
+  "/movimientos": "pages/movimientos.js",
+  "/permisos": "pages/permisos.js",
+  "/reportes": "pages/reportes.js",
+  "/roles": "pages/roles.js",
+  "/usuarios": "pages/usuarios.js"
 }

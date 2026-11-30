@@ -1741,23 +1741,8 @@ var __turbopack_async_dependencies__ = __turbopack_handle_async_dependencies__([
 ;
 function NavUser({ user }) {
     const { isMobile } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$sidebar$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["useSidebar"])();
-    const [userProfile, setUserProfile] = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useState"])(null);
-    /*useEffect(() => {
-    const fetchUserProfile = async () => {
-      if (!user.email) return;
-      
-      try {
-        const response = await api.user.getUserProfile(user.email// 'arendon@hotel-shops.com'//);
-        if (response.success) {
-          setUserProfile(response.data);
-        }
-      } catch (error) {
-        console.error('Error al cargar perfil de usuario:', error);
-      }
-    };
-
-    fetchUserProfile();
-  }, [user.email]);*/ const userInitials = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["getInitials"])(user.name);
+    const [userProfile] = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useState"])(null);
+    const userInitials = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["getInitials"])(user.name);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$sidebar$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["SidebarMenu"], {
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$sidebar$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["SidebarMenuItem"], {
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenu"], {
@@ -1776,7 +1761,7 @@ function NavUser({ user }) {
                                             alt: user.name
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 78,
+                                            lineNumber: 61,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$avatar$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["AvatarFallback"], {
@@ -1784,13 +1769,13 @@ function NavUser({ user }) {
                                             children: "HS"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 79,
+                                            lineNumber: 62,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/nav-user.tsx",
-                                    lineNumber: 77,
+                                    lineNumber: 60,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -1801,7 +1786,7 @@ function NavUser({ user }) {
                                             children: user.name
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 82,
+                                            lineNumber: 65,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -1809,31 +1794,31 @@ function NavUser({ user }) {
                                             children: user.email
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 83,
+                                            lineNumber: 66,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/nav-user.tsx",
-                                    lineNumber: 81,
+                                    lineNumber: 64,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevrons$2d$up$2d$down$2e$js__$5b$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronsUpDown$3e$__["ChevronsUpDown"], {
                                     className: "ml-auto size-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/nav-user.tsx",
-                                    lineNumber: 88,
+                                    lineNumber: 71,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/nav-user.tsx",
-                            lineNumber: 73,
+                            lineNumber: 56,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/nav-user.tsx",
-                        lineNumber: 72,
+                        lineNumber: 55,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenuContent"], {
@@ -1855,7 +1840,7 @@ function NavUser({ user }) {
                                                     alt: user.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/nav-user.tsx",
-                                                    lineNumber: 100,
+                                                    lineNumber: 83,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$avatar$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["AvatarFallback"], {
@@ -1863,13 +1848,13 @@ function NavUser({ user }) {
                                                     children: userInitials
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/nav-user.tsx",
-                                                    lineNumber: 101,
+                                                    lineNumber: 84,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 99,
+                                            lineNumber: 82,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -1880,7 +1865,7 @@ function NavUser({ user }) {
                                                     children: user.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/nav-user.tsx",
-                                                    lineNumber: 104,
+                                                    lineNumber: 87,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -1888,7 +1873,7 @@ function NavUser({ user }) {
                                                     children: user.email
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/nav-user.tsx",
-                                                    lineNumber: 105,
+                                                    lineNumber: 88,
                                                     columnNumber: 19
                                                 }, this),
                                                 userProfile?.userInfo?.buyerID && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -1899,29 +1884,29 @@ function NavUser({ user }) {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/nav-user.tsx",
-                                                    lineNumber: 107,
+                                                    lineNumber: 90,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 103,
+                                            lineNumber: 86,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/nav-user.tsx",
-                                    lineNumber: 98,
+                                    lineNumber: 81,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/nav-user.tsx",
-                                lineNumber: 97,
+                                lineNumber: 80,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenuSeparator"], {}, void 0, false, {
                                 fileName: "[project]/src/components/nav-user.tsx",
-                                lineNumber: 112,
+                                lineNumber: 95,
                                 columnNumber: 13
                             }, this),
                             userProfile?.companies && userProfile.companies.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["Fragment"], {
@@ -1934,7 +1919,7 @@ function NavUser({ user }) {
                                                 children: "Compañías asociadas"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/nav-user.tsx",
-                                                lineNumber: 118,
+                                                lineNumber: 101,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -1944,23 +1929,23 @@ function NavUser({ user }) {
                                                         children: company
                                                     }, company, false, {
                                                         fileName: "[project]/src/components/nav-user.tsx",
-                                                        lineNumber: 121,
+                                                        lineNumber: 104,
                                                         columnNumber: 23
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/nav-user.tsx",
-                                                lineNumber: 119,
+                                                lineNumber: 102,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/nav-user.tsx",
-                                        lineNumber: 117,
+                                        lineNumber: 100,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DropdownMenuSeparator"], {}, void 0, false, {
                                         fileName: "[project]/src/components/nav-user.tsx",
-                                        lineNumber: 127,
+                                        lineNumber: 110,
                                         columnNumber: 17
                                     }, this)
                                 ]
@@ -1973,36 +1958,36 @@ function NavUser({ user }) {
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$log$2d$out$2e$js__$5b$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__LogOut$3e$__["LogOut"], {}, void 0, false, {
                                         fileName: "[project]/src/components/nav-user.tsx",
-                                        lineNumber: 134,
+                                        lineNumber: 117,
                                         columnNumber: 15
                                     }, this),
                                     "Log out"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/nav-user.tsx",
-                                lineNumber: 131,
+                                lineNumber: 114,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/nav-user.tsx",
-                        lineNumber: 91,
+                        lineNumber: 74,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/nav-user.tsx",
-                lineNumber: 71,
+                lineNumber: 54,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/nav-user.tsx",
-            lineNumber: 70,
+            lineNumber: 53,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/nav-user.tsx",
-        lineNumber: 69,
+        lineNumber: 52,
         columnNumber: 5
     }, this);
 }
@@ -3080,21 +3065,17 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
         if (!peninsula) return;
         let cancelled = false;
         const resolveResguardoDefaults = async ()=>{
-            try {
-                const results = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["default"].user.search({
-                    q: session.user.preferred_username
-                });
-                if (cancelled) return;
-                if (results.length === 0) return;
-                const currentUser = results[0];
-                setPendingResguardo({
-                    targetSiteName: "IT",
-                    targetDepartID: currentUser.departmentID
-                });
-                setCompanyID(peninsula.companyID);
-            } catch (error) {
-                if (!cancelled) console.error("Error resolving resguardo defaults:", error);
-            }
+            const results = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["default"].user.search({
+                q: session.user.preferred_username
+            });
+            if (cancelled) return;
+            if (results.length === 0) return;
+            const currentUser = results[0];
+            setPendingResguardo({
+                targetSiteName: "IT",
+                targetDepartID: currentUser.departmentID
+            });
+            setCompanyID(peninsula.companyID);
         };
         resolveResguardoDefaults();
         return ()=>{
@@ -3135,16 +3116,12 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
     (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useEffect"])(()=>{
         if (!isOpen) return;
         const loadCatalogs = async ()=>{
-            try {
-                const [companiesRes, sitesRes] = await Promise.all([
-                    __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["default"].company.getAll().catch(()=>[]),
-                    __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["default"].site.getAll().catch(()=>[])
-                ]);
-                setCompanies(companiesRes);
-                setSites(sitesRes);
-            } catch (error) {
-                console.error("Error loading catalogs:", error);
-            }
+            const [companiesRes, sitesRes] = await Promise.all([
+                __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["default"].company.getAll().catch(()=>[]),
+                __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["default"].site.getAll().catch(()=>[])
+            ]);
+            setCompanies(companiesRes);
+            setSites(sitesRes);
         };
         loadCatalogs();
     }, [
@@ -3185,8 +3162,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                 q: query.trim()
             });
             setUserSearchResults(results);
-        } catch (error) {
-            console.error("Error searching users:", error);
+        } catch  {
             setUserSearchResults([]);
         } finally{
             setIsSearchingUsers(false);
@@ -3253,7 +3229,6 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
             onClose();
             onSuccess(result);
         } catch (error) {
-            console.error("Error al registrar movimiento masivo:", error);
             if (error && typeof error === "object" && "response" in error) {
                 const axiosError = error;
                 const message = axiosError.response.data?.message || "Error desconocido";
@@ -3303,7 +3278,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                     className: "h-5 w-5"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 383,
+                                    lineNumber: 375,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("h2", {
@@ -3311,7 +3286,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                     children: "Generar Movimiento"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 384,
+                                    lineNumber: 376,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -3322,13 +3297,13 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 385,
+                                    lineNumber: 377,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                            lineNumber: 382,
+                            lineNumber: 374,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -3341,18 +3316,18 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                 className: "h-4 w-4"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                lineNumber: 396,
+                                lineNumber: 388,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                            lineNumber: 389,
+                            lineNumber: 381,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                    lineNumber: 381,
+                    lineNumber: 373,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("form", {
@@ -3369,14 +3344,14 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 405,
+                                            lineNumber: 397,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         "Activos seleccionados"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 404,
+                                    lineNumber: 396,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -3394,24 +3369,24 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 416,
+                                                    lineNumber: 408,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, asset.assetID, true, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 410,
+                                            lineNumber: 402,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 408,
+                                    lineNumber: 400,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                            lineNumber: 403,
+                            lineNumber: 395,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -3421,7 +3396,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                     children: "Tipo de Movimiento *"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 425,
+                                    lineNumber: 417,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -3446,7 +3421,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                             children: type.icon
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 443,
+                                                            lineNumber: 435,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -3454,13 +3429,13 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                             children: type.label
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 446,
+                                                            lineNumber: 438,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 442,
+                                                    lineNumber: 434,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -3468,18 +3443,18 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                     children: type.description
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 450,
+                                                    lineNumber: 442,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, type.value, true, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 428,
+                                            lineNumber: 420,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 426,
+                                    lineNumber: 418,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 errors.movementType && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -3487,13 +3462,13 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                     children: errors.movementType
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 454,
+                                    lineNumber: 446,
                                     columnNumber: 37
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                            lineNumber: 424,
+                            lineNumber: 416,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         isReasignacion && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["Fragment"], {
@@ -3510,14 +3485,14 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                             className: "h-3.5 w-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 463,
+                                                            lineNumber: 455,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Empresa *"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 462,
+                                                    lineNumber: 454,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -3537,12 +3512,12 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                 placeholder: "Seleccionar empresa"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                lineNumber: 475,
+                                                                lineNumber: 467,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 474,
+                                                            lineNumber: 466,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -3552,7 +3527,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                     children: "Seleccionar empresa"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                    lineNumber: 478,
+                                                                    lineNumber: 470,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 companies.map((c)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -3560,19 +3535,19 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                         children: c.description
                                                                     }, c.companyID, false, {
                                                                         fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                        lineNumber: 480,
+                                                                        lineNumber: 472,
                                                                         columnNumber: 25
                                                                     }, ("TURBOPACK compile-time value", void 0)))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 477,
+                                                            lineNumber: 469,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 466,
+                                                    lineNumber: 458,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 errors.companyID && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -3580,13 +3555,13 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                     children: errors.companyID
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 486,
+                                                    lineNumber: 478,
                                                     columnNumber: 40
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 461,
+                                            lineNumber: 453,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -3598,14 +3573,14 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                             className: "h-3.5 w-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 491,
+                                                            lineNumber: 483,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Site *"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 490,
+                                                    lineNumber: 482,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -3625,12 +3600,12 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                 placeholder: "Seleccionar sitio"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                lineNumber: 503,
+                                                                lineNumber: 495,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 502,
+                                                            lineNumber: 494,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -3640,7 +3615,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                     children: "Seleccionar sitio"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                    lineNumber: 506,
+                                                                    lineNumber: 498,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 filteredSites.map((s)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -3648,19 +3623,19 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                         children: s.name
                                                                     }, s.siteID, false, {
                                                                         fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                        lineNumber: 508,
+                                                                        lineNumber: 500,
                                                                         columnNumber: 25
                                                                     }, ("TURBOPACK compile-time value", void 0)))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 505,
+                                                            lineNumber: 497,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 494,
+                                                    lineNumber: 486,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 errors.siteID && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -3668,19 +3643,19 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                     children: errors.siteID
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 514,
+                                                    lineNumber: 506,
                                                     columnNumber: 37
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 489,
+                                            lineNumber: 481,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 460,
+                                    lineNumber: 452,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -3692,14 +3667,14 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                     className: "h-3.5 w-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 520,
+                                                    lineNumber: 512,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 "Departamento *"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 519,
+                                            lineNumber: 511,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Select"], {
@@ -3719,12 +3694,12 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                         placeholder: "Seleccionar departamento"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                        lineNumber: 532,
+                                                        lineNumber: 524,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 531,
+                                                    lineNumber: 523,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -3734,7 +3709,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                             children: "Seleccionar departamento"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 535,
+                                                            lineNumber: 527,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         departments.map((d)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -3742,19 +3717,19 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                 children: d.name
                                                             }, d.departID, false, {
                                                                 fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                lineNumber: 537,
+                                                                lineNumber: 529,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0)))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 534,
+                                                    lineNumber: 526,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 523,
+                                            lineNumber: 515,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         errors.departID && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -3762,13 +3737,13 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                             children: errors.departID
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 543,
+                                            lineNumber: 535,
                                             columnNumber: 37
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 518,
+                                    lineNumber: 510,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
@@ -3790,7 +3765,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 558,
+                                                            lineNumber: 550,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         isReasignacion ? "Asignar Usuario responsable *" : "Asignar Usuario",
@@ -3799,32 +3774,32 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                             children: selectedUser.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 561,
+                                                            lineNumber: 553,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)) : null
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 557,
+                                                    lineNumber: 549,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 userSearchOpen ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$up$2e$js__$5b$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronUp$3e$__["ChevronUp"], {
                                                     className: "h-4 w-4 text-gray-400"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 567,
+                                                    lineNumber: 559,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
                                                     className: "h-4 w-4 text-gray-400"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 569,
+                                                    lineNumber: 561,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 552,
+                                            lineNumber: 544,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         userSearchOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -3840,7 +3815,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                     children: selectedUser.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                    lineNumber: 578,
+                                                                    lineNumber: 570,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -3852,13 +3827,13 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                    lineNumber: 579,
+                                                                    lineNumber: 571,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 577,
+                                                            lineNumber: 569,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -3875,18 +3850,18 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                 className: "h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                lineNumber: 592,
+                                                                lineNumber: 584,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 581,
+                                                            lineNumber: 573,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 576,
+                                                    lineNumber: 568,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 !selectedUser && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -3896,7 +3871,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                             className: "absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 599,
+                                                            lineNumber: 591,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -3907,7 +3882,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                             disabled: isLoading
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 600,
+                                                            lineNumber: 592,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         (userSearchResults.length > 0 || isSearchingUsers) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -3917,7 +3892,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                 children: "Buscando..."
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                lineNumber: 611,
+                                                                lineNumber: 603,
                                                                 columnNumber: 31
                                                             }, ("TURBOPACK compile-time value", void 0)) : userSearchResults.map((user)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("button", {
                                                                     type: "button",
@@ -3937,7 +3912,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                             children: user.name
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                            lineNumber: 625,
+                                                                            lineNumber: 617,
                                                                             columnNumber: 35
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -3949,36 +3924,36 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                            lineNumber: 626,
+                                                                            lineNumber: 618,
                                                                             columnNumber: 35
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, user.userID, true, {
                                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                                    lineNumber: 614,
+                                                                    lineNumber: 606,
                                                                     columnNumber: 33
                                                                 }, ("TURBOPACK compile-time value", void 0)))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                            lineNumber: 609,
+                                                            lineNumber: 601,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 598,
+                                                    lineNumber: 590,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 574,
+                                            lineNumber: 566,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 551,
+                                    lineNumber: 543,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 errors.user && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -3986,13 +3961,13 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                     children: errors.user
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 637,
+                                    lineNumber: 629,
                                     columnNumber: 31
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                            lineNumber: 550,
+                            lineNumber: 542,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         isReasignacion && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4007,14 +3982,14 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                     className: "h-3.5 w-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 646,
+                                                    lineNumber: 638,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 "Fecha inicio"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 645,
+                                            lineNumber: 637,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -4024,13 +3999,13 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                             disabled: isLoading
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 649,
+                                            lineNumber: 641,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 644,
+                                    lineNumber: 636,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4042,14 +4017,14 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                                     className: "h-3.5 w-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                                    lineNumber: 658,
+                                                    lineNumber: 650,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 "Fecha fin"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 657,
+                                            lineNumber: 649,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -4059,19 +4034,19 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                             disabled: isLoading
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                            lineNumber: 661,
+                                            lineNumber: 653,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 656,
+                                    lineNumber: 648,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                            lineNumber: 643,
+                            lineNumber: 635,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4081,7 +4056,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                     children: "Descripcion"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 673,
+                                    lineNumber: 665,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$textarea$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Textarea"], {
@@ -4092,19 +4067,19 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                                     rows: 2
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                                    lineNumber: 674,
+                                    lineNumber: 666,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                            lineNumber: 672,
+                            lineNumber: 664,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                    lineNumber: 401,
+                    lineNumber: 393,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4119,7 +4094,7 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                             children: "Cancelar"
                         }, void 0, false, {
                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                            lineNumber: 686,
+                            lineNumber: 678,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -4130,24 +4105,24 @@ const BulkMovementModal = ({ assets, selectedAssetIDs, isOpen, onClose, onSucces
                             children: isLoading ? "Registrando..." : `Registrar Movimiento (${selectedAssets.length})`
                         }, void 0, false, {
                             fileName: "[project]/src/components/BulkMovementModal.tsx",
-                            lineNumber: 695,
+                            lineNumber: 687,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/BulkMovementModal.tsx",
-                    lineNumber: 685,
+                    lineNumber: 677,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/BulkMovementModal.tsx",
-            lineNumber: 379,
+            lineNumber: 371,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     }, void 0, false, {
         fileName: "[project]/src/components/BulkMovementModal.tsx",
-        lineNumber: 378,
+        lineNumber: 370,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -4317,8 +4292,8 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
             setIsLoading(true);
             const data = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["default"].movement.getByAssetId(assetID);
             setMovements(data);
-        } catch (error) {
-            console.error("Error loading movements:", error);
+        } catch  {
+            setMovements([]);
         } finally{
             setIsLoading(false);
         }
@@ -4345,8 +4320,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
             setEditingID(null);
             loadMovements();
             onMovementUpdated?.();
-        } catch (error) {
-            console.error("Error updating movement:", error);
+        } catch  {
             __TURBOPACK__imported__module__$5b$externals$5d2f$sonner__$5b$external$5d$__$28$sonner$2c$__esm_import$29$__["toast"].error("Error al actualizar el movimiento");
         } finally{
             setIsSaving(false);
@@ -4359,12 +4333,12 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                 className: "animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"
             }, void 0, false, {
                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                lineNumber: 162,
+                lineNumber: 161,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0))
         }, void 0, false, {
             fileName: "[project]/src/components/MovementHistoryTable.tsx",
-            lineNumber: 161,
+            lineNumber: 160,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0));
     }
@@ -4374,7 +4348,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
             children: "No hay movimientos registrados para este activo."
         }, void 0, false, {
             fileName: "[project]/src/components/MovementHistoryTable.tsx",
-            lineNumber: 169,
+            lineNumber: 168,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0));
     }
@@ -4397,7 +4371,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                lineNumber: 191,
+                                lineNumber: 190,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4415,12 +4389,12 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                                 className: "h-3.5 w-3.5 text-green-600"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 208,
+                                                lineNumber: 207,
                                                 columnNumber: 23
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                            lineNumber: 200,
+                                            lineNumber: 199,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -4434,12 +4408,12 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                                 className: "h-3.5 w-3.5 text-red-600"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 218,
+                                                lineNumber: 217,
                                                 columnNumber: 23
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                            lineNumber: 210,
+                                            lineNumber: 209,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
@@ -4453,23 +4427,23 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                         className: "h-3.5 w-3.5 text-gray-500 hover:text-blue-600"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                        lineNumber: 229,
+                                        lineNumber: 228,
                                         columnNumber: 21
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                    lineNumber: 222,
+                                    lineNumber: 221,
                                     columnNumber: 19
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                lineNumber: 197,
+                                lineNumber: 196,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                        lineNumber: 188,
+                        lineNumber: 187,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4482,7 +4456,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                         className: "h-3.5 w-3.5 text-gray-400 mt-0.5 shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                        lineNumber: 239,
+                                        lineNumber: 238,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4493,7 +4467,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                                 children: "Descripción"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 241,
+                                                lineNumber: 240,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             isEditing ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -4503,26 +4477,26 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                                 placeholder: "Descripción del movimiento"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 245,
+                                                lineNumber: 244,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
                                                 className: "text-sm text-gray-700 break-words",
                                                 children: movement.description || "-"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 252,
+                                                lineNumber: 251,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                        lineNumber: 240,
+                                        lineNumber: 239,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                lineNumber: 238,
+                                lineNumber: 237,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4532,7 +4506,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                         className: "h-3.5 w-3.5 text-gray-400 mt-0.5 shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                        lineNumber: 261,
+                                        lineNumber: 260,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4543,7 +4517,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                                 children: "Responsable"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 263,
+                                                lineNumber: 262,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             isEditing ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -4553,26 +4527,26 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                                 placeholder: "Nombre del responsable"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 267,
+                                                lineNumber: 266,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
                                                 className: "text-sm text-gray-700",
                                                 children: movement.responsible || "-"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 274,
+                                                lineNumber: 273,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                        lineNumber: 262,
+                                        lineNumber: 261,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                lineNumber: 260,
+                                lineNumber: 259,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4582,7 +4556,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                         className: "h-3.5 w-3.5 text-gray-400 mt-0.5 shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                        lineNumber: 283,
+                                        lineNumber: 282,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4593,7 +4567,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                                 children: "Registrado por"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 285,
+                                                lineNumber: 284,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -4601,19 +4575,19 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                                 children: movement.createdBy || "-"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 288,
+                                                lineNumber: 287,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                        lineNumber: 284,
+                                        lineNumber: 283,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                lineNumber: 282,
+                                lineNumber: 281,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4623,7 +4597,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                         className: "h-3.5 w-3.5 text-gray-400 mt-0.5 shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                        lineNumber: 296,
+                                        lineNumber: 295,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4634,7 +4608,7 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                                 children: "Fecha"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 298,
+                                                lineNumber: 297,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -4642,37 +4616,37 @@ const MovementHistoryTable = ({ assetID, refreshTrigger, onMovementUpdated })=>{
                                                 children: formatDate(movement.createdTime)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                                lineNumber: 301,
+                                                lineNumber: 300,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                        lineNumber: 297,
+                                        lineNumber: 296,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                                lineNumber: 295,
+                                lineNumber: 294,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                        lineNumber: 236,
+                        lineNumber: 235,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, movement.movementID, true, {
                 fileName: "[project]/src/components/MovementHistoryTable.tsx",
-                lineNumber: 183,
+                lineNumber: 182,
                 columnNumber: 11
             }, ("TURBOPACK compile-time value", void 0));
         })
     }, void 0, false, {
         fileName: "[project]/src/components/MovementHistoryTable.tsx",
-        lineNumber: 176,
+        lineNumber: 175,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -4763,8 +4737,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                 initialStatus[sw] = "NA";
             });
             setSoftwareStatus(initialStatus);
-        } catch (error) {
-            console.error("Error loading delivery data:", error);
+        } catch  {
             __TURBOPACK__imported__module__$5b$externals$5d2f$sonner__$5b$external$5d$__$28$sonner$2c$__esm_import$29$__["toast"].error("Error al cargar datos del reporte");
         } finally{
             setIsLoading(false);
@@ -4819,8 +4792,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                 }), `responsiva_de_entrega_${new Date().toISOString().split("T")[0]}.pdf`);
             }
             __TURBOPACK__imported__module__$5b$externals$5d2f$sonner__$5b$external$5d$__$28$sonner$2c$__esm_import$29$__["toast"].success("PDF generado exitosamente");
-        } catch (error) {
-            console.error("Error generating PDF:", error);
+        } catch  {
             __TURBOPACK__imported__module__$5b$externals$5d2f$sonner__$5b$external$5d$__$28$sonner$2c$__esm_import$29$__["toast"].error("Error al generar el PDF");
         } finally{
             setIsGenerating(false);
@@ -4835,7 +4807,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                 onClick: onClose
             }, void 0, false, {
                 fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                lineNumber: 201,
+                lineNumber: 199,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4851,7 +4823,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                         className: "h-5 w-5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                        lineNumber: 207,
+                                        lineNumber: 205,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("h2", {
@@ -4859,13 +4831,13 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                         children: customTitle || FORMAT_LABELS[format]
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                        lineNumber: 208,
+                                        lineNumber: 206,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                lineNumber: 206,
+                                lineNumber: 204,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("button", {
@@ -4875,18 +4847,18 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                     className: "h-5 w-5"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                    lineNumber: 211,
+                                    lineNumber: 209,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                lineNumber: 210,
+                                lineNumber: 208,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                        lineNumber: 205,
+                        lineNumber: 203,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4897,12 +4869,12 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                 className: "h-8 w-8 animate-spin text-blue-600"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                lineNumber: 219,
+                                lineNumber: 217,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                            lineNumber: 218,
+                            lineNumber: 216,
                             columnNumber: 13
                         }, this) : data ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
                             className: "space-y-6",
@@ -4914,7 +4886,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             children: "Tipo de Reporte"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 226,
+                                            lineNumber: 224,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4926,18 +4898,18 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                     children: FORMAT_LABELS[f]
                                                 }, f, false, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 229,
+                                                    lineNumber: 227,
                                                     columnNumber: 23
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 227,
+                                            lineNumber: 225,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                    lineNumber: 225,
+                                    lineNumber: 223,
                                     columnNumber: 17
                                 }, this),
                                 format === "entrega_software" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4948,7 +4920,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             children: "Informacion del Equipo"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 249,
+                                            lineNumber: 247,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4961,7 +4933,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: "Equipo:"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 252,
+                                                            lineNumber: 250,
                                                             columnNumber: 23
                                                         }, this),
                                                         " ",
@@ -4970,13 +4942,13 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: data.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 253,
+                                                            lineNumber: 251,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 251,
+                                                    lineNumber: 249,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -4986,7 +4958,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: "No. Serie:"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 256,
+                                                            lineNumber: 254,
                                                             columnNumber: 23
                                                         }, this),
                                                         " ",
@@ -4995,13 +4967,13 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: data.serialNum
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 257,
+                                                            lineNumber: 255,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 255,
+                                                    lineNumber: 253,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5011,7 +4983,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: "Departamento:"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 260,
+                                                            lineNumber: 258,
                                                             columnNumber: 23
                                                         }, this),
                                                         " ",
@@ -5020,13 +4992,13 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: data.department || "N/A"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 261,
+                                                            lineNumber: 259,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 259,
+                                                    lineNumber: 257,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5036,7 +5008,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: "Entrega:"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 264,
+                                                            lineNumber: 262,
                                                             columnNumber: 23
                                                         }, this),
                                                         " ",
@@ -5045,13 +5017,13 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: data.userName || "N/A"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 265,
+                                                            lineNumber: 263,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 263,
+                                                    lineNumber: 261,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5061,7 +5033,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: "Empresa:"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 268,
+                                                            lineNumber: 266,
                                                             columnNumber: 23
                                                         }, this),
                                                         " ",
@@ -5070,13 +5042,13 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: data.company || "N/A"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 269,
+                                                            lineNumber: 267,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 267,
+                                                    lineNumber: 265,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5086,7 +5058,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: "Sitio:"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 272,
+                                                            lineNumber: 270,
                                                             columnNumber: 23
                                                         }, this),
                                                         " ",
@@ -5095,25 +5067,25 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: data.site || "N/A"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 273,
+                                                            lineNumber: 271,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 271,
+                                                    lineNumber: 269,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 250,
+                                            lineNumber: 248,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                    lineNumber: 248,
+                                    lineNumber: 246,
                                     columnNumber: 17
                                 }, this),
                                 format === "entrega_multiitem" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5131,13 +5103,13 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 284,
+                                                    lineNumber: 282,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 282,
+                                            lineNumber: 280,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5152,7 +5124,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             className: "rounded border-gray-300"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 296,
+                                                            lineNumber: 294,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -5160,7 +5132,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: asset.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 302,
+                                                            lineNumber: 300,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -5168,7 +5140,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: asset.vendor
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 303,
+                                                            lineNumber: 301,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -5176,7 +5148,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: asset.model || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 304,
+                                                            lineNumber: 302,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -5184,24 +5156,24 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: asset.serialNum || "N/A"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 305,
+                                                            lineNumber: 303,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, asset.assetID, true, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 290,
+                                                    lineNumber: 288,
                                                     columnNumber: 23
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 288,
+                                            lineNumber: 286,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                    lineNumber: 281,
+                                    lineNumber: 279,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5211,7 +5183,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             children: "Razon Social"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 314,
+                                            lineNumber: 312,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("input", {
@@ -5222,13 +5194,13 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             placeholder: "Razon social de la empresa"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 315,
+                                            lineNumber: 313,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                    lineNumber: 313,
+                                    lineNumber: 311,
                                     columnNumber: 15
                                 }, this),
                                 format === "entrega_software" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5242,13 +5214,13 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                     children: "(Haz clic para marcar como instalado)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 329,
+                                                    lineNumber: 327,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 327,
+                                            lineNumber: 325,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5261,38 +5233,38 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: sw
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 344,
+                                                            lineNumber: 342,
                                                             columnNumber: 25
                                                         }, this),
                                                         softwareStatus[sw] === "X" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$js__$5b$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__["Check"], {
                                                             className: "h-4 w-4 text-green-600"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 346,
+                                                            lineNumber: 344,
                                                             columnNumber: 27
                                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
                                                             className: "text-xs text-gray-400",
                                                             children: "NA"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 348,
+                                                            lineNumber: 346,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, sw, true, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 335,
+                                                    lineNumber: 333,
                                                     columnNumber: 23
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 333,
+                                            lineNumber: 331,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                    lineNumber: 326,
+                                    lineNumber: 324,
                                     columnNumber: 17
                                 }, this),
                                 format === "entrega_software" && data.childAssets.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5302,7 +5274,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             children: "Componentes / Accesorios Incluidos"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 359,
+                                            lineNumber: 357,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5315,7 +5287,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: child.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 365,
+                                                            lineNumber: 363,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -5323,7 +5295,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: child.vendor
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 366,
+                                                            lineNumber: 364,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -5331,7 +5303,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: child.model || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 367,
+                                                            lineNumber: 365,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -5339,24 +5311,24 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                                             children: child.serialNum || "N/A"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                            lineNumber: 368,
+                                                            lineNumber: 366,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, idx, true, {
                                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                                    lineNumber: 364,
+                                                    lineNumber: 362,
                                                     columnNumber: 23
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 362,
+                                            lineNumber: 360,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                    lineNumber: 358,
+                                    lineNumber: 356,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5366,7 +5338,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             children: "Notas / Condicion del equipo"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 377,
+                                            lineNumber: 375,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("textarea", {
@@ -5376,13 +5348,13 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             placeholder: "Describe la condicion del equipo..."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 378,
+                                            lineNumber: 376,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                    lineNumber: 376,
+                                    lineNumber: 374,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5393,7 +5365,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             children: "Aviso que aparecera en el PDF:"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 388,
+                                            lineNumber: 386,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -5401,31 +5373,31 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             children: `Recibo de Hotel Shops S.A. de C.V. la(s) Herramienta(s) arriba mencionada(s) para hacer buen uso de ellas. En caso de renuncia o cambio de departamento, sirvase hacer entrega del equipo a su cargo a fin de evitar responsabilidades posteriores en efectivo.`
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 389,
+                                            lineNumber: 387,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                    lineNumber: 387,
+                                    lineNumber: 385,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                            lineNumber: 222,
+                            lineNumber: 220,
                             columnNumber: 13
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
                             className: "text-center text-gray-500 py-12",
                             children: "No se pudieron cargar los datos del reporte"
                         }, void 0, false, {
                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                            lineNumber: 395,
+                            lineNumber: 393,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                        lineNumber: 216,
+                        lineNumber: 214,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -5437,7 +5409,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                 children: "Cancelar"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                lineNumber: 403,
+                                lineNumber: 401,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -5450,7 +5422,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             className: "h-4 w-4 mr-2 animate-spin"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 413,
+                                            lineNumber: 411,
                                             columnNumber: 17
                                         }, this),
                                         "Generando..."
@@ -5461,7 +5433,7 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                             className: "h-4 w-4 mr-2"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                            lineNumber: 418,
+                                            lineNumber: 416,
                                             columnNumber: 17
                                         }, this),
                                         "Descargar PDF"
@@ -5469,25 +5441,25 @@ function DeliveryReportModal({ assetID, assetIDs, availableAssets = [], format: 
                                 }, void 0, true)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                                lineNumber: 406,
+                                lineNumber: 404,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                        lineNumber: 402,
+                        lineNumber: 400,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/DeliveryReportModal.tsx",
-                lineNumber: 203,
+                lineNumber: 201,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/DeliveryReportModal.tsx",
-        lineNumber: 200,
+        lineNumber: 198,
         columnNumber: 5
     }, this);
 }
@@ -6426,8 +6398,8 @@ function Movimientos() {
                 setAssetStates(assetStatesRes);
                 setCompanies(companiesRes);
                 setVendors(vendorsRes);
-            } catch (error) {
-                console.error("Error loading catalogs:", error);
+            } catch  {
+            // Los catálogos ya manejan fallback individual a []
             }
         };
         loadCatalogs();
@@ -6446,8 +6418,7 @@ function Movimientos() {
             setAssets(list);
             setFilteredAssets(list);
             setTotalAssets(total);
-        } catch (error) {
-            console.error("Error fetching assets:", error);
+        } catch  {
             setAssets([]);
             setFilteredAssets([]);
             setTotalAssets(0);
@@ -6933,7 +6904,7 @@ function Movimientos() {
                                 onPinnedChange: setIsSearchPinned
                             }, void 0, false, {
                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                lineNumber: 594,
+                                lineNumber: 593,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -6950,7 +6921,7 @@ function Movimientos() {
                                                 className: "h-4 w-4 mr-1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 613,
+                                                lineNumber: 612,
                                                 columnNumber: 17
                                             }, this),
                                             "Generar Movimiento",
@@ -6959,13 +6930,13 @@ function Movimientos() {
                                                 children: selectedAssets.size
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 616,
+                                                lineNumber: 615,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 606,
+                                        lineNumber: 605,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -6977,18 +6948,18 @@ function Movimientos() {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 628,
+                                            lineNumber: 627,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 622,
+                                        lineNumber: 621,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                lineNumber: 605,
+                                lineNumber: 604,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -7010,12 +6981,12 @@ function Movimientos() {
                                                 children: size
                                             }, size, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 643,
+                                                lineNumber: 642,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 634,
+                                        lineNumber: 633,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -7029,7 +7000,7 @@ function Movimientos() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 648,
+                                        lineNumber: 647,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -7042,12 +7013,12 @@ function Movimientos() {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 658,
+                                            lineNumber: 657,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 651,
+                                        lineNumber: 650,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -7060,24 +7031,24 @@ function Movimientos() {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 669,
+                                            lineNumber: 668,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 660,
+                                        lineNumber: 659,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                lineNumber: 633,
+                                lineNumber: 632,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                        lineNumber: 592,
+                        lineNumber: 591,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -7091,12 +7062,12 @@ function Movimientos() {
                                         className: "animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 682,
+                                        lineNumber: 681,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                    lineNumber: 681,
+                                    lineNumber: 680,
                                     columnNumber: 17
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Table"], {
                                     style: {
@@ -7111,12 +7082,12 @@ function Movimientos() {
                                                     }
                                                 }, key, false, {
                                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                    lineNumber: 688,
+                                                    lineNumber: 687,
                                                     columnNumber: 23
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 686,
+                                            lineNumber: 685,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableHeader"], {
@@ -7178,7 +7149,7 @@ function Movimientos() {
                                                                 onCheckedChange: handleSelectAll
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 712,
+                                                                lineNumber: 711,
                                                                 columnNumber: 29
                                                             }, this) : col.label,
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("span", {
@@ -7186,23 +7157,23 @@ function Movimientos() {
                                                                 className: "absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize hover:bg-blue-400 active:bg-blue-500"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 719,
+                                                                lineNumber: 718,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, col.key, true, {
                                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                        lineNumber: 706,
+                                                        lineNumber: 705,
                                                         columnNumber: 25
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 692,
+                                                lineNumber: 691,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 691,
+                                            lineNumber: 690,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -7213,12 +7184,12 @@ function Movimientos() {
                                                     children: "No se encontraron activos"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                    lineNumber: 731,
+                                                    lineNumber: 730,
                                                     columnNumber: 25
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 730,
+                                                lineNumber: 729,
                                                 columnNumber: 23
                                             }, this) : paginatedAssets.map((asset)=>{
                                                 const isBaja = isAssetBaja(asset);
@@ -7234,12 +7205,12 @@ function Movimientos() {
                                                                 title: isBaja ? "Activo dado de baja - no se permiten movimientos" : undefined
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 752,
+                                                                lineNumber: 751,
                                                                 columnNumber: 29
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 751,
+                                                            lineNumber: 750,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -7249,12 +7220,12 @@ function Movimientos() {
                                                                 children: asset.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 762,
+                                                                lineNumber: 761,
                                                                 columnNumber: 29
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 761,
+                                                            lineNumber: 760,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -7262,7 +7233,7 @@ function Movimientos() {
                                                             children: asset.company?.description || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 766,
+                                                            lineNumber: 765,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -7270,7 +7241,7 @@ function Movimientos() {
                                                             children: asset.site?.name || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 769,
+                                                            lineNumber: 768,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -7278,7 +7249,7 @@ function Movimientos() {
                                                             children: asset.depart?.Name || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 772,
+                                                            lineNumber: 771,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -7286,7 +7257,7 @@ function Movimientos() {
                                                             children: asset.user?.name || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 775,
+                                                            lineNumber: 774,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -7294,7 +7265,7 @@ function Movimientos() {
                                                             children: asset.productType?.name || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 778,
+                                                            lineNumber: 777,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -7302,7 +7273,7 @@ function Movimientos() {
                                                             children: asset.assetDetail?.productManuf || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 781,
+                                                            lineNumber: 780,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -7310,7 +7281,7 @@ function Movimientos() {
                                                             children: asset.assetDetail?.serialNum || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 784,
+                                                            lineNumber: 783,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -7320,12 +7291,12 @@ function Movimientos() {
                                                                 children: asset.assetStateInfo?.name || "-"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 788,
+                                                                lineNumber: 787,
                                                                 columnNumber: 29
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 787,
+                                                            lineNumber: 786,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -7340,40 +7311,40 @@ function Movimientos() {
                                                                     className: "h-4 w-4 text-gray-500"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                    lineNumber: 802,
+                                                                    lineNumber: 801,
                                                                     columnNumber: 31
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                                lineNumber: 795,
+                                                                lineNumber: 794,
                                                                 columnNumber: 29
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                            lineNumber: 794,
+                                                            lineNumber: 793,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, asset.assetID, true, {
                                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                    lineNumber: 742,
+                                                    lineNumber: 741,
                                                     columnNumber: 25
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/movimientos/index.tsx",
-                                            lineNumber: 728,
+                                            lineNumber: 727,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                    lineNumber: 685,
+                                    lineNumber: 684,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                lineNumber: 677,
+                                lineNumber: 676,
                                 columnNumber: 13
                             }, this),
                             selectedAssetID && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
@@ -7387,7 +7358,7 @@ function Movimientos() {
                                                 children: "Historial del Activo"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 818,
+                                                lineNumber: 817,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -7399,18 +7370,18 @@ function Movimientos() {
                                                     className: "h-4 w-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                    lineNumber: 827,
+                                                    lineNumber: 826,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                                lineNumber: 821,
+                                                lineNumber: 820,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 817,
+                                        lineNumber: 816,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$MovementHistoryTable$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["MovementHistoryTable"], {
@@ -7419,19 +7390,19 @@ function Movimientos() {
                                         onMovementUpdated: ()=>loadAssets()
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                                        lineNumber: 830,
+                                        lineNumber: 829,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                                lineNumber: 816,
+                                lineNumber: 815,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                        lineNumber: 675,
+                        lineNumber: 674,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$BulkMovementModal$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["BulkMovementModal"], {
@@ -7442,7 +7413,7 @@ function Movimientos() {
                         onSuccess: handleBulkMovementSuccess
                     }, void 0, false, {
                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                        lineNumber: 840,
+                        lineNumber: 839,
                         columnNumber: 11
                     }, this),
                     reportConfig && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$DeliveryReportModal$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["DeliveryReportModal"], {
@@ -7463,18 +7434,18 @@ function Movimientos() {
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/pages/movimientos/index.tsx",
-                        lineNumber: 850,
+                        lineNumber: 849,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/pages/movimientos/index.tsx",
-                lineNumber: 589,
+                lineNumber: 588,
                 columnNumber: 9
             }, this)
     }, void 0, false, {
         fileName: "[project]/src/pages/movimientos/index.tsx",
-        lineNumber: 582,
+        lineNumber: 581,
         columnNumber: 5
     }, this);
 }

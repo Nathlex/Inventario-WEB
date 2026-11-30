@@ -482,10 +482,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2d$auth$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next-auth/react/index.js [client] (ecmascript)");
 ;
 ;
-// Verificar que la URL de la API esté configurada correctamente
 const apiBaseUrl = ("TURBOPACK compile-time value", "http://localhost:3000") || "http://localhost:5000/";
-if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-;
 const apiClient = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$client$5d$__$28$ecmascript$29$__["default"].create({
     baseURL: apiBaseUrl,
     headers: {
@@ -500,49 +497,25 @@ apiClient.interceptors.request.use(async (config)=>{
         const token = (_this = session === null || session === void 0 ? void 0 : session.user) === null || _this === void 0 ? void 0 : _this.access_token;
         if (token) {
             config.headers["Authorization"] = "Bearer ".concat(token);
-        } else {
-            console.warn("[API] Solicitud sin token a: ".concat(config.url));
         }
         return config;
-    } catch (error) {
-        console.error("[API] Error en interceptor de solicitud:", error);
+    } catch (e) {
         return config;
     }
 });
-apiClient.interceptors.response.use((response)=>{
-    return response;
-}, (error)=>{
-    // Solo manejar errores de autenticación aquí
-    // Los demás errores (400, 409, 500, etc.) se manejarán en los componentes
+apiClient.interceptors.response.use((response)=>response, (error)=>{
     if (error.response && error.response.status === 401) {
-        console.error("[API] Error de autenticación:", error.response);
-        // Aquí podrías redirigir al login o mostrar un toast
         return Promise.reject(new Error("Sesión expirada. Vuelve a iniciar sesión."));
     }
-    // Para otros errores, solo log y rechazar el error original
-    if (error.response) {
-        console.error("[API] Error de API (".concat(error.response.status, "):"), error.response.data);
-    } else if (error.request) {
-        console.error("[API] No se recibió respuesta:", error.request);
-        // En producción, crear un error más descriptivo
-        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-        ;
-    } else {
-        console.error("[API] Error de Axios:", error.message);
-    }
-    // Asegurar que el error se propague correctamente
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
     return Promise.reject(error);
 });
 const api = {
     permission: {
         get: async (email)=>{
-            try {
-                const response = await apiClient.get("/permission/".concat(email));
-                return response.data;
-            } catch (error) {
-                console.error("[API] Error al obtener permisos para ".concat(email, ":"), error);
-                throw error;
-            }
+            const response = await apiClient.get("/permission/".concat(email));
+            return response.data;
         },
         getAll: async ()=>{
             const response = await apiClient.get("/permission");
@@ -565,13 +538,8 @@ const api = {
     },
     user: {
         verify: async (email)=>{
-            try {
-                const response = await apiClient.get("/user/verify/".concat(email));
-                return response.data;
-            } catch (error) {
-                console.error("[API] Error al verificar usuario ".concat(email, ":"), error);
-                throw error;
-            }
+            const response = await apiClient.get("/user/verify/".concat(email));
+            return response.data;
         },
         permission: async (email)=>{
             const response = await apiClient.get("/user/permissions/".concat(email));
@@ -655,13 +623,8 @@ const api = {
             return response.data;
         },
         getUserProfile: async (email)=>{
-            try {
-                const response = await apiClient.get("/user/profile/".concat(email));
-                return response.data;
-            } catch (error) {
-                console.error("[API] Error al obtener perfil de usuario ".concat(email, ":"), error);
-                throw error;
-            }
+            const response = await apiClient.get("/user/profile/".concat(email));
+            return response.data;
         }
     },
     role: {
@@ -2947,23 +2910,8 @@ function NavUser(param) {
     var _userProfile_userInfo;
     _s();
     const { isMobile } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$sidebar$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["useSidebar"])();
-    const [userProfile, setUserProfile] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useState"])(null);
-    /*useEffect(() => {
-    const fetchUserProfile = async () => {
-      if (!user.email) return;
-      
-      try {
-        const response = await api.user.getUserProfile(user.email// 'arendon@hotel-shops.com'//);
-        if (response.success) {
-          setUserProfile(response.data);
-        }
-      } catch (error) {
-        console.error('Error al cargar perfil de usuario:', error);
-      }
-    };
-
-    fetchUserProfile();
-  }, [user.email]);*/ const userInitials = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["getInitials"])(user.name);
+    const [userProfile] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$index$2e$js__$5b$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const userInitials = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["getInitials"])(user.name);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$sidebar$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["SidebarMenu"], {
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$sidebar$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["SidebarMenuItem"], {
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["DropdownMenu"], {
@@ -2982,7 +2930,7 @@ function NavUser(param) {
                                             alt: user.name
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 78,
+                                            lineNumber: 61,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$avatar$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["AvatarFallback"], {
@@ -2990,13 +2938,13 @@ function NavUser(param) {
                                             children: "HS"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 79,
+                                            lineNumber: 62,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/nav-user.tsx",
-                                    lineNumber: 77,
+                                    lineNumber: 60,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3007,7 +2955,7 @@ function NavUser(param) {
                                             children: user.name
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 82,
+                                            lineNumber: 65,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3015,31 +2963,31 @@ function NavUser(param) {
                                             children: user.email
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 83,
+                                            lineNumber: 66,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/nav-user.tsx",
-                                    lineNumber: 81,
+                                    lineNumber: 64,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevrons$2d$up$2d$down$2e$js__$5b$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronsUpDown$3e$__["ChevronsUpDown"], {
                                     className: "ml-auto size-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/nav-user.tsx",
-                                    lineNumber: 88,
+                                    lineNumber: 71,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/nav-user.tsx",
-                            lineNumber: 73,
+                            lineNumber: 56,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/nav-user.tsx",
-                        lineNumber: 72,
+                        lineNumber: 55,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["DropdownMenuContent"], {
@@ -3061,7 +3009,7 @@ function NavUser(param) {
                                                     alt: user.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/nav-user.tsx",
-                                                    lineNumber: 100,
+                                                    lineNumber: 83,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$avatar$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["AvatarFallback"], {
@@ -3069,13 +3017,13 @@ function NavUser(param) {
                                                     children: userInitials
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/nav-user.tsx",
-                                                    lineNumber: 101,
+                                                    lineNumber: 84,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 99,
+                                            lineNumber: 82,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3086,7 +3034,7 @@ function NavUser(param) {
                                                     children: user.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/nav-user.tsx",
-                                                    lineNumber: 104,
+                                                    lineNumber: 87,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3094,7 +3042,7 @@ function NavUser(param) {
                                                     children: user.email
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/nav-user.tsx",
-                                                    lineNumber: 105,
+                                                    lineNumber: 88,
                                                     columnNumber: 19
                                                 }, this),
                                                 (userProfile === null || userProfile === void 0 ? void 0 : (_userProfile_userInfo = userProfile.userInfo) === null || _userProfile_userInfo === void 0 ? void 0 : _userProfile_userInfo.buyerID) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3105,29 +3053,29 @@ function NavUser(param) {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/nav-user.tsx",
-                                                    lineNumber: 107,
+                                                    lineNumber: 90,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/nav-user.tsx",
-                                            lineNumber: 103,
+                                            lineNumber: 86,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/nav-user.tsx",
-                                    lineNumber: 98,
+                                    lineNumber: 81,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/nav-user.tsx",
-                                lineNumber: 97,
+                                lineNumber: 80,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["DropdownMenuSeparator"], {}, void 0, false, {
                                 fileName: "[project]/src/components/nav-user.tsx",
-                                lineNumber: 112,
+                                lineNumber: 95,
                                 columnNumber: 13
                             }, this),
                             (userProfile === null || userProfile === void 0 ? void 0 : userProfile.companies) && userProfile.companies.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -3140,7 +3088,7 @@ function NavUser(param) {
                                                 children: "Compañías asociadas"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/nav-user.tsx",
-                                                lineNumber: 118,
+                                                lineNumber: 101,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3150,23 +3098,23 @@ function NavUser(param) {
                                                         children: company
                                                     }, company, false, {
                                                         fileName: "[project]/src/components/nav-user.tsx",
-                                                        lineNumber: 121,
+                                                        lineNumber: 104,
                                                         columnNumber: 23
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/nav-user.tsx",
-                                                lineNumber: 119,
+                                                lineNumber: 102,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/nav-user.tsx",
-                                        lineNumber: 117,
+                                        lineNumber: 100,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["DropdownMenuSeparator"], {}, void 0, false, {
                                         fileName: "[project]/src/components/nav-user.tsx",
-                                        lineNumber: 127,
+                                        lineNumber: 110,
                                         columnNumber: 17
                                     }, this)
                                 ]
@@ -3179,40 +3127,40 @@ function NavUser(param) {
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$log$2d$out$2e$js__$5b$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LogOut$3e$__["LogOut"], {}, void 0, false, {
                                         fileName: "[project]/src/components/nav-user.tsx",
-                                        lineNumber: 134,
+                                        lineNumber: 117,
                                         columnNumber: 15
                                     }, this),
                                     "Log out"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/nav-user.tsx",
-                                lineNumber: 131,
+                                lineNumber: 114,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/nav-user.tsx",
-                        lineNumber: 91,
+                        lineNumber: 74,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/nav-user.tsx",
-                lineNumber: 71,
+                lineNumber: 54,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/nav-user.tsx",
-            lineNumber: 70,
+            lineNumber: 53,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/nav-user.tsx",
-        lineNumber: 69,
+        lineNumber: 52,
         columnNumber: 5
     }, this);
 }
-_s(NavUser, "6Hfg3BjR+jSP7xeHJIKGSH8GZn0=", false, function() {
+_s(NavUser, "JD68+W6qJIJgdLHsDLn1JLH07zI=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$sidebar$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["useSidebar"]
     ];
@@ -5341,7 +5289,6 @@ function Reportes() {
             loadData();
         } catch (error) {
             var _error_response_data, _error_response;
-            console.error("Error:", error);
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$client$5d$__$28$ecmascript$29$__["toast"].error((error === null || error === void 0 ? void 0 : (_error_response = error.response) === null || _error_response === void 0 ? void 0 : (_error_response_data = _error_response.data) === null || _error_response_data === void 0 ? void 0 : _error_response_data.message) || "Error al importar CSV");
         } finally{
             setIsImporting(false);
@@ -5365,8 +5312,7 @@ function Reportes() {
                 type: "text/csv; charset=utf-8"
             }), "inventario_".concat(dateStr, ".csv"));
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$client$5d$__$28$ecmascript$29$__["toast"].success("Reporte exportado a CSV exitosamente");
-        } catch (error) {
-            console.error("Error:", error);
+        } catch (e) {
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$client$5d$__$28$ecmascript$29$__["toast"].error("Error al exportar el reporte");
         } finally{
             setIsExporting(null);
@@ -5376,7 +5322,6 @@ function Reportes() {
         try {
             setIsExporting("excel");
             const filters = {};
-            // Apply company filter if selected
             const companyChips = filterChips.filter((c)=>c.facet === "empresa");
             if (companyChips.length === 1) {
                 filters.companyID = parseInt(companyChips[0].value);
@@ -5389,8 +5334,7 @@ function Reportes() {
                 type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             }), "reporte_inventario_".concat(activeTab, "_").concat(dateStr, ".xlsx"));
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$client$5d$__$28$ecmascript$29$__["toast"].success("Reporte exportado a Excel exitosamente");
-        } catch (error) {
-            console.error("Error:", error);
+        } catch (e) {
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$client$5d$__$28$ecmascript$29$__["toast"].error("Error al exportar el reporte");
         } finally{
             setIsExporting(null);
@@ -5421,7 +5365,7 @@ function Reportes() {
                 className: "h-4 w-4"
             }, void 0, false, {
                 fileName: "[project]/src/pages/reportes/index.tsx",
-                lineNumber: 605,
+                lineNumber: 601,
                 columnNumber: 13
             }, this),
             description: "Asignación de equipos por usuario y departamento"
@@ -5433,7 +5377,7 @@ function Reportes() {
                 className: "h-4 w-4"
             }, void 0, false, {
                 fileName: "[project]/src/pages/reportes/index.tsx",
-                lineNumber: 611,
+                lineNumber: 607,
                 columnNumber: 13
             }, this),
             description: "Infraestructura: IP, MAC, SO, RAM y procesador"
@@ -5445,7 +5389,7 @@ function Reportes() {
                 className: "h-4 w-4"
             }, void 0, false, {
                 fileName: "[project]/src/pages/reportes/index.tsx",
-                lineNumber: 617,
+                lineNumber: 613,
                 columnNumber: 13
             }, this),
             description: "Compras, proveedores y vencimiento de garantías"
@@ -5478,22 +5422,22 @@ function Reportes() {
                                     onPinnedChange: setIsSearchPinned
                                 }, void 0, false, {
                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                    lineNumber: 635,
+                                    lineNumber: 631,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                lineNumber: 634,
+                                lineNumber: 630,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/pages/reportes/index.tsx",
-                            lineNumber: 633,
+                            lineNumber: 629,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/pages/reportes/index.tsx",
-                        lineNumber: 632,
+                        lineNumber: 628,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5510,12 +5454,12 @@ function Reportes() {
                                                 className: "h-6 w-6 text-blue-600"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 655,
+                                                lineNumber: 651,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 654,
+                                            lineNumber: 650,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5525,7 +5469,7 @@ function Reportes() {
                                                     children: "Total de Equipos"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 658,
+                                                    lineNumber: 654,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5533,19 +5477,19 @@ function Reportes() {
                                                     children: kpis.total
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 659,
+                                                    lineNumber: 655,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 657,
+                                            lineNumber: 653,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                    lineNumber: 653,
+                                    lineNumber: 649,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5557,12 +5501,12 @@ function Reportes() {
                                                 className: "h-6 w-6 text-emerald-600"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 666,
+                                                lineNumber: 662,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 665,
+                                            lineNumber: 661,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5572,7 +5516,7 @@ function Reportes() {
                                                     children: "En Stock"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 669,
+                                                    lineNumber: 665,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5580,19 +5524,19 @@ function Reportes() {
                                                     children: kpis.inStock
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 670,
+                                                    lineNumber: 666,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 668,
+                                            lineNumber: 664,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                    lineNumber: 664,
+                                    lineNumber: 660,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5604,12 +5548,12 @@ function Reportes() {
                                                 className: "h-6 w-6 text-red-600"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 677,
+                                                lineNumber: 673,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 676,
+                                            lineNumber: 672,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5619,7 +5563,7 @@ function Reportes() {
                                                     children: "Garantía Vencida"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 680,
+                                                    lineNumber: 676,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5627,30 +5571,30 @@ function Reportes() {
                                                     children: kpis.warrantyExpired
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 681,
+                                                    lineNumber: 677,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 679,
+                                            lineNumber: 675,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                    lineNumber: 675,
+                                    lineNumber: 671,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/pages/reportes/index.tsx",
-                            lineNumber: 651,
+                            lineNumber: 647,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/pages/reportes/index.tsx",
-                        lineNumber: 650,
+                        lineNumber: 646,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5667,12 +5611,12 @@ function Reportes() {
                                         ]
                                     }, tab.key, true, {
                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                        lineNumber: 691,
+                                        lineNumber: 687,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                lineNumber: 689,
+                                lineNumber: 685,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5686,7 +5630,7 @@ function Reportes() {
                                         className: "hidden"
                                     }, void 0, false, {
                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                        lineNumber: 708,
+                                        lineNumber: 704,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -5703,20 +5647,20 @@ function Reportes() {
                                                 className: "h-4 w-4 mr-2 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 723,
+                                                lineNumber: 719,
                                                 columnNumber: 19
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$upload$2e$js__$5b$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Upload$3e$__["Upload"], {
                                                 className: "h-4 w-4 mr-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 725,
+                                                lineNumber: 721,
                                                 columnNumber: 19
                                             }, this),
                                             "Importar CSV"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                        lineNumber: 715,
+                                        lineNumber: 711,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -5730,20 +5674,20 @@ function Reportes() {
                                                 className: "h-4 w-4 mr-2 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 737,
+                                                lineNumber: 733,
                                                 columnNumber: 19
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$file$2d$text$2e$js__$5b$client$5d$__$28$ecmascript$29$__$3c$export__default__as__FileText$3e$__["FileText"], {
                                                 className: "h-4 w-4 mr-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 739,
+                                                lineNumber: 735,
                                                 columnNumber: 19
                                             }, this),
                                             "Exportar CSV"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                        lineNumber: 729,
+                                        lineNumber: 725,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -5756,32 +5700,32 @@ function Reportes() {
                                                 className: "h-4 w-4 mr-2 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 750,
+                                                lineNumber: 746,
                                                 columnNumber: 19
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$file$2d$spreadsheet$2e$js__$5b$client$5d$__$28$ecmascript$29$__$3c$export__default__as__FileSpreadsheet$3e$__["FileSpreadsheet"], {
                                                 className: "h-4 w-4 mr-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 752,
+                                                lineNumber: 748,
                                                 columnNumber: 19
                                             }, this),
                                             "Exportar Excel"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                        lineNumber: 743,
+                                        lineNumber: 739,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                lineNumber: 707,
+                                lineNumber: 703,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/pages/reportes/index.tsx",
-                        lineNumber: 688,
+                        lineNumber: 684,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5792,12 +5736,12 @@ function Reportes() {
                                 className: "h-8 w-8 animate-spin text-blue-600"
                             }, void 0, false, {
                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                lineNumber: 763,
+                                lineNumber: 759,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/pages/reportes/index.tsx",
-                            lineNumber: 762,
+                            lineNumber: 758,
                             columnNumber: 15
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "bg-white rounded-lg border shadow-sm",
@@ -5815,7 +5759,7 @@ function Reportes() {
                                                 children: filteredAssets.length
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 771,
+                                                lineNumber: 767,
                                                 columnNumber: 21
                                             }, this),
                                             " registros",
@@ -5823,12 +5767,12 @@ function Reportes() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                        lineNumber: 769,
+                                        lineNumber: 765,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                    lineNumber: 768,
+                                    lineNumber: 764,
                                     columnNumber: 17
                                 }, this),
                                 activeTab === "administrativo" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Table"], {
@@ -5842,7 +5786,7 @@ function Reportes() {
                                                         children: "Nombre del Equipo"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 781,
+                                                        lineNumber: 777,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -5850,7 +5794,7 @@ function Reportes() {
                                                         children: "No. Serie"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 782,
+                                                        lineNumber: 778,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -5858,7 +5802,7 @@ function Reportes() {
                                                         children: "Usuario Responsable"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 783,
+                                                        lineNumber: 779,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -5866,7 +5810,7 @@ function Reportes() {
                                                         children: "Departamento"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 784,
+                                                        lineNumber: 780,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -5874,7 +5818,7 @@ function Reportes() {
                                                         children: "Empresa"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 785,
+                                                        lineNumber: 781,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -5882,18 +5826,18 @@ function Reportes() {
                                                         children: "Sitio"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 786,
+                                                        lineNumber: 782,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 780,
+                                                lineNumber: 776,
                                                 columnNumber: 23
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 779,
+                                            lineNumber: 775,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -5904,12 +5848,12 @@ function Reportes() {
                                                     children: "No se encontraron equipos con los filtros aplicados"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 792,
+                                                    lineNumber: 788,
                                                     columnNumber: 27
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 791,
+                                                lineNumber: 787,
                                                 columnNumber: 25
                                             }, this) : paginatedAssets.map((asset)=>{
                                                 var _asset_assetDetail, _asset_user, _asset_depart, _asset_company, _asset_site;
@@ -5921,7 +5865,7 @@ function Reportes() {
                                                             children: asset.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 799,
+                                                            lineNumber: 795,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -5929,7 +5873,7 @@ function Reportes() {
                                                             children: ((_asset_assetDetail = asset.assetDetail) === null || _asset_assetDetail === void 0 ? void 0 : _asset_assetDetail.serialNum) || "N/A"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 800,
+                                                            lineNumber: 796,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -5937,7 +5881,7 @@ function Reportes() {
                                                             children: ((_asset_user = asset.user) === null || _asset_user === void 0 ? void 0 : _asset_user.name) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 803,
+                                                            lineNumber: 799,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -5945,7 +5889,7 @@ function Reportes() {
                                                             children: ((_asset_depart = asset.depart) === null || _asset_depart === void 0 ? void 0 : _asset_depart.Name) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 804,
+                                                            lineNumber: 800,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -5953,7 +5897,7 @@ function Reportes() {
                                                             children: ((_asset_company = asset.company) === null || _asset_company === void 0 ? void 0 : _asset_company.description) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 805,
+                                                            lineNumber: 801,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -5961,25 +5905,25 @@ function Reportes() {
                                                             children: ((_asset_site = asset.site) === null || _asset_site === void 0 ? void 0 : _asset_site.name) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 806,
+                                                            lineNumber: 802,
                                                             columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, asset.assetID, true, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 798,
+                                                    lineNumber: 794,
                                                     columnNumber: 27
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 789,
+                                            lineNumber: 785,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                    lineNumber: 778,
+                                    lineNumber: 774,
                                     columnNumber: 19
                                 }, this),
                                 activeTab === "tecnico" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Table"], {
@@ -5993,7 +5937,7 @@ function Reportes() {
                                                         children: "Nombre del Equipo"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 819,
+                                                        lineNumber: 815,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -6001,7 +5945,7 @@ function Reportes() {
                                                         children: "Dirección IP"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 820,
+                                                        lineNumber: 816,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -6009,7 +5953,7 @@ function Reportes() {
                                                         children: "MAC Address"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 821,
+                                                        lineNumber: 817,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -6017,7 +5961,7 @@ function Reportes() {
                                                         children: "Sistema Operativo"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 822,
+                                                        lineNumber: 818,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -6025,7 +5969,7 @@ function Reportes() {
                                                         children: "Memoria RAM"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 823,
+                                                        lineNumber: 819,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -6033,18 +5977,18 @@ function Reportes() {
                                                         children: "Procesador"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 824,
+                                                        lineNumber: 820,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 818,
+                                                lineNumber: 814,
                                                 columnNumber: 23
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 817,
+                                            lineNumber: 813,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -6055,12 +5999,12 @@ function Reportes() {
                                                     children: "No se encontraron equipos con los filtros aplicados"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 830,
+                                                    lineNumber: 826,
                                                     columnNumber: 27
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 829,
+                                                lineNumber: 825,
                                                 columnNumber: 25
                                             }, this) : paginatedAssets.map((asset)=>{
                                                 var _asset_assetDetail, _asset_assetDetail1, _asset_assetDetail2, _asset_assetDetail3, _asset_assetDetail4, _asset_assetDetail5, _asset_assetDetail6, _asset_assetDetail7;
@@ -6072,7 +6016,7 @@ function Reportes() {
                                                             children: asset.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 837,
+                                                            lineNumber: 833,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -6080,7 +6024,7 @@ function Reportes() {
                                                             children: ((_asset_assetDetail = asset.assetDetail) === null || _asset_assetDetail === void 0 ? void 0 : _asset_assetDetail.ipAddress) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 838,
+                                                            lineNumber: 834,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -6088,7 +6032,7 @@ function Reportes() {
                                                             children: ((_asset_assetDetail1 = asset.assetDetail) === null || _asset_assetDetail1 === void 0 ? void 0 : _asset_assetDetail1.macAddress) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 841,
+                                                            lineNumber: 837,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -6096,7 +6040,7 @@ function Reportes() {
                                                             children: ((_asset_assetDetail2 = asset.assetDetail) === null || _asset_assetDetail2 === void 0 ? void 0 : _asset_assetDetail2.operatingSystem) || ((_asset_assetDetail3 = asset.assetDetail) === null || _asset_assetDetail3 === void 0 ? void 0 : _asset_assetDetail3.osName) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 844,
+                                                            lineNumber: 840,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -6104,7 +6048,7 @@ function Reportes() {
                                                             children: ((_asset_assetDetail4 = asset.assetDetail) === null || _asset_assetDetail4 === void 0 ? void 0 : _asset_assetDetail4.ram) || ((_asset_assetDetail5 = asset.assetDetail) === null || _asset_assetDetail5 === void 0 ? void 0 : _asset_assetDetail5.physicalMemory) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 847,
+                                                            lineNumber: 843,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -6112,25 +6056,25 @@ function Reportes() {
                                                             children: ((_asset_assetDetail6 = asset.assetDetail) === null || _asset_assetDetail6 === void 0 ? void 0 : _asset_assetDetail6.processor) || ((_asset_assetDetail7 = asset.assetDetail) === null || _asset_assetDetail7 === void 0 ? void 0 : _asset_assetDetail7.processorInfo) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 850,
+                                                            lineNumber: 846,
                                                             columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, asset.assetID, true, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 836,
+                                                    lineNumber: 832,
                                                     columnNumber: 27
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 827,
+                                            lineNumber: 823,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                    lineNumber: 816,
+                                    lineNumber: 812,
                                     columnNumber: 19
                                 }, this),
                                 activeTab === "ciclo-vida" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["Table"], {
@@ -6144,7 +6088,7 @@ function Reportes() {
                                                         children: "Nombre del Equipo"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 865,
+                                                        lineNumber: 861,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -6152,7 +6096,7 @@ function Reportes() {
                                                         children: "No. Serie"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 866,
+                                                        lineNumber: 862,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -6160,7 +6104,7 @@ function Reportes() {
                                                         children: "Proveedor"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 867,
+                                                        lineNumber: 863,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -6168,7 +6112,7 @@ function Reportes() {
                                                         children: "Fecha de Compra"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 868,
+                                                        lineNumber: 864,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -6176,7 +6120,7 @@ function Reportes() {
                                                         children: "Vencimiento de Garantía"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 869,
+                                                        lineNumber: 865,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -6184,18 +6128,18 @@ function Reportes() {
                                                         children: "Estado"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 870,
+                                                        lineNumber: 866,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 864,
+                                                lineNumber: 860,
                                                 columnNumber: 23
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 863,
+                                            lineNumber: 859,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -6206,12 +6150,12 @@ function Reportes() {
                                                     children: "No se encontraron equipos con los filtros aplicados"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 876,
+                                                    lineNumber: 872,
                                                     columnNumber: 27
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                lineNumber: 875,
+                                                lineNumber: 871,
                                                 columnNumber: 25
                                             }, this) : paginatedAssets.map((asset)=>{
                                                 var _asset_assetDetail, _asset_assetDetail1, _asset_assetDetail2, _asset_assetDetail3, _asset_assetDetail4, _asset_assetDetail5, _asset_vendor;
@@ -6226,7 +6170,7 @@ function Reportes() {
                                                             children: asset.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 893,
+                                                            lineNumber: 889,
                                                             columnNumber: 31
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -6234,7 +6178,7 @@ function Reportes() {
                                                             children: ((_asset_assetDetail5 = asset.assetDetail) === null || _asset_assetDetail5 === void 0 ? void 0 : _asset_assetDetail5.serialNum) || "N/A"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 894,
+                                                            lineNumber: 890,
                                                             columnNumber: 31
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -6242,7 +6186,7 @@ function Reportes() {
                                                             children: ((_asset_vendor = asset.vendor) === null || _asset_vendor === void 0 ? void 0 : _asset_vendor.name) || "-"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 897,
+                                                            lineNumber: 893,
                                                             columnNumber: 31
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -6250,7 +6194,7 @@ function Reportes() {
                                                             children: formatDate(purchaseDate)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 900,
+                                                            lineNumber: 896,
                                                             columnNumber: 31
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -6259,12 +6203,12 @@ function Reportes() {
                                                                 children: warrantyDate ? formatDate(warrantyDate) : "Sin registro"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                                lineNumber: 904,
+                                                                lineNumber: 900,
                                                                 columnNumber: 33
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 903,
+                                                            lineNumber: 899,
                                                             columnNumber: 31
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -6273,30 +6217,30 @@ function Reportes() {
                                                                 children: !warrantyDate ? "N/A" : expired ? "Vencida" : "Vigente"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/pages/reportes/index.tsx",
-                                                                lineNumber: 920,
+                                                                lineNumber: 916,
                                                                 columnNumber: 33
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 919,
+                                                            lineNumber: 915,
                                                             columnNumber: 31
                                                         }, this)
                                                     ]
                                                 }, asset.assetID, true, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 892,
+                                                    lineNumber: 888,
                                                     columnNumber: 29
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 873,
+                                            lineNumber: 869,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                    lineNumber: 862,
+                                    lineNumber: 858,
                                     columnNumber: 19
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6321,25 +6265,25 @@ function Reportes() {
                                                             children: size
                                                         }, size, false, {
                                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                                            lineNumber: 953,
+                                                            lineNumber: 949,
                                                             columnNumber: 25
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 944,
+                                                    lineNumber: 940,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: filteredAssets.length === 0 ? "0 registros" : "Mostrando ".concat((currentPage - 1) * pageSize + 1, " - ").concat(Math.min(currentPage * pageSize, filteredAssets.length), " de ").concat(filteredAssets.length)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 958,
+                                                    lineNumber: 954,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 943,
+                                            lineNumber: 939,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6355,12 +6299,12 @@ function Reportes() {
                                                         className: "h-4 w-4"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 975,
+                                                        lineNumber: 971,
                                                         columnNumber: 23
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 968,
+                                                    lineNumber: 964,
                                                     columnNumber: 21
                                                 }, this),
                                                 Array.from({
@@ -6384,7 +6328,7 @@ function Reportes() {
                                                         children: page
                                                     }, page, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 989,
+                                                        lineNumber: 985,
                                                         columnNumber: 25
                                                     }, this);
                                                 }),
@@ -6398,47 +6342,47 @@ function Reportes() {
                                                         className: "h-4 w-4"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/pages/reportes/index.tsx",
-                                                        lineNumber: 1007,
+                                                        lineNumber: 1003,
                                                         columnNumber: 23
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                                    lineNumber: 1000,
+                                                    lineNumber: 996,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/pages/reportes/index.tsx",
-                                            lineNumber: 967,
+                                            lineNumber: 963,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/pages/reportes/index.tsx",
-                                    lineNumber: 942,
+                                    lineNumber: 938,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/pages/reportes/index.tsx",
-                            lineNumber: 766,
+                            lineNumber: 762,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/pages/reportes/index.tsx",
-                        lineNumber: 760,
+                        lineNumber: 756,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/pages/reportes/index.tsx",
-                lineNumber: 630,
+                lineNumber: 626,
                 columnNumber: 9
             }, this);
         }
     }, void 0, false, {
         fileName: "[project]/src/pages/reportes/index.tsx",
-        lineNumber: 623,
+        lineNumber: 619,
         columnNumber: 5
     }, this);
 }
